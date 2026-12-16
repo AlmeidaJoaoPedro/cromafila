@@ -1,59 +1,54 @@
 /**
  * ============================================================================
- * CONFIGURAÇÕES CENTRALIZADAS DA LOJA — CROMAFILA 3D
+ * CONFIGURAÇÕES CENTRALIZADAS — CROMAFILA 3D
  * ============================================================================
- * Edite este único arquivo para alterar:
- *  - Nome da loja, slogan, logotipo e contatos
- *  - Número de WhatsApp (fictício por padrão)
- *  - CEP de origem para simulação de frete
- *  - Tabela de preços progressivos por peso
- *  - Kits da seção "Experimente as Cores"
- *  - Regras de desconto do "Monte seu Kit"
- *  - Catálogo de cores, materiais e estoque fictício
- *  - Parâmetros da simulação de frete (PAC / SEDEX)
+ * Edite apenas este arquivo para alterar marca, WhatsApp, PIX, preços,
+ * catálogo de cores, estoque e parâmetros de frete.
  */
 
 window.StoreConfig = {
-  // 1. IDENTIDADE DA MARCA (fácil de renomear)
+  // 1. IDENTIDADE DA MARCA E CONTATO
   brand: {
     name: "CromaFila",
     accent: "3D",
     fullName: "CromaFila 3D",
     tagline: "Você escolhe as cores. Você escolhe as quantidades. Nós montamos sua paleta.",
-    description: "Filamentos 3D fracionados com precisão para makers, prototipagem e impressão multicolorida.",
     logoPath: "assets/icons/logo-mark.svg",
-    email: "contato@cromafila-exemplo.com.br",
-    instagram: "@cromafila3d.demo",
-    // Número fictício configurável (formato DDI + DDD + Número, somente dígitos)
-    // IMPORTANTE: Substitua pelo seu número real ao publicar a loja em produção.
-    whatsappNumber: "5500999990000",
-    whatsappDisplay: "(00) 99999-0000 (Número Fictício)",
-    isPrototype: true
+    email: "jpedro.amsilva@gmail.com",
+    // WhatsApp configurado (formato DDI + DDD + Número, somente dígitos)
+    whatsappNumber: "5571992905495",
+    whatsappDisplay: "(71) 99290-5495"
   },
 
-  // 2. CHAVES DE PERSISTÊNCIA (localStorage)
+  // 2. PAGAMENTO (PIX CONFIGURÁVEL)
+  payment: {
+    // Substitua abaixo pela sua chave PIX real (CPF, e-mail, telefone ou chave aleatória)
+    pixKey: "INSIRA_SUA_CHAVE_PIX_AQUI",
+    pixKeyType: "Chave PIX",
+    pixRecipient: "João Pedro Almeida",
+    pixNote: "Copie a chave PIX para efetuar o pagamento ou teste o fluxo demonstrativo abaixo."
+  },
+
+  // 3. PERSISTÊNCIA (localStorage)
   storageKeys: {
-    cart: "cromafila_cart_v1",
-    builderDraft: "cromafila_builder_draft_v1",
-    experimentDraft: "cromafila_experiment_draft_v1",
-    preferences: "cromafila_prefs_v1"
+    cart: "cromafila_cart_v2",
+    builderDraft: "cromafila_builder_draft_v2",
+    experimentDraft: "cromafila_experiment_draft_v2"
   },
 
-  // 3. MATERIAIS DISPONÍVEIS
+  // 4. MATERIAIS
   materials: {
     PLA: {
       id: "PLA",
-      name: "PLA Premium",
+      name: "PLA",
       diameter: "1.75 mm",
       tolerance: "±0.02 mm",
       printTemp: "195–215 °C",
-      bedTemp: "50–60 °C",
-      description: "Fácil de imprimir, excelente acabamento superficial e baixa deformação."
+      bedTemp: "50–60 °C"
     }
   },
 
-  // 4. TABELA DE PRECIFICAÇÃO PROGRESSIVA (em R$ por faixa de peso)
-  // IMPORTANTE: Cada faixa possui preço próprio (não é multiplicação linear de 50 g).
+  // 5. PRECIFICAÇÃO PROGRESSIVA POR FAIXA DE PESO (em R$)
   pricing: {
     PLA: {
       50: 10.00,
@@ -64,39 +59,36 @@ window.StoreConfig = {
     }
   },
 
-  // Opções exibidas no seletor do "Monte seu Kit" (0 = Não incluir)
   weightOptions: [
-    { grams: 0, label: "Não incluir", shortLabel: "0 g" },
-    { grams: 50, label: "50 g", shortLabel: "50 g" },
-    { grams: 100, label: "100 g", shortLabel: "100 g" },
-    { grams: 250, label: "250 g", shortLabel: "250 g" },
-    { grams: 500, label: "500 g", shortLabel: "500 g" },
-    { grams: 1000, label: "1 kg", shortLabel: "1 kg" }
+    { grams: 0, label: "—", ariaLabel: "Não incluir" },
+    { grams: 50, label: "50 g", ariaLabel: "50 gramas" },
+    { grams: 100, label: "100 g", ariaLabel: "100 gramas" },
+    { grams: 250, label: "250 g", ariaLabel: "250 gramas" },
+    { grams: 500, label: "500 g", ariaLabel: "500 gramas" },
+    { grams: 1000, label: "1 kg", ariaLabel: "1 quilo" }
   ],
 
-  // 5. DESCONTO ADICIONAL OPCIONAL PARA PALETAS PERSONALIZADAS ("Monte seu Kit")
-  // Além da tabela progressiva por cor, pedidos personalizados com várias cores ganham bônus.
+  // 6. BÔNUS PARA PALETAS PERSONALIZADAS ("Monte seu Kit")
   customPaletteDiscount: {
     enabled: true,
     minColors: 4,
     minTotalGrams: 500,
     discountPercent: 5,
-    label: "Desconto Paleta Personalizada (5%)"
+    label: "Desconto Paleta (5%)"
   },
 
-  // 6. KITS DA MODALIDADE "EXPERIMENTE AS CORES"
-  // Compartilham o mesmo catálogo e estoque do "Monte seu Kit".
+  // 7. KITS "EXPERIMENTE AS CORES" (mesmo catálogo e estoque)
   presetKits: [
     {
       id: "kit-mini",
       name: "Kit Mini",
-      badge: "Ideal para testar",
-      description: "5 cores diferentes à sua escolha com 50 g cada. Perfeito para detalhes, chaveiros e testes multicolor.",
+      badge: "Para testar",
+      description: "5 cores × 50 g (250 g no total).",
       material: "PLA",
       colorCount: 5,
       gramsPerColor: 50,
       totalGrams: 250,
-      price: 45.00, // Individual: 5 × R$ 10,00 = R$ 50,00 (Economia de R$ 5,00)
+      price: 45.00,
       suggestedColors: ["preto", "branco", "vermelho", "azul", "amarelo"]
     },
     {
@@ -104,24 +96,24 @@ window.StoreConfig = {
       name: "Kit Experimente",
       badge: "Mais popular",
       featured: true,
-      description: "5 cores à sua escolha com 100 g de cada material. Equilíbrio ideal entre variedade e rendimento.",
+      description: "5 cores × 100 g (500 g no total).",
       material: "PLA",
       colorCount: 5,
       gramsPerColor: 100,
       totalGrams: 500,
-      price: 72.00, // Individual: 5 × R$ 16,00 = R$ 80,00 (Economia de R$ 8,00)
+      price: 72.00,
       suggestedColors: ["preto", "branco", "azul-claro", "rosa", "verde"]
     },
     {
       id: "kit-multicolor",
       name: "Kit Multicolor",
       badge: "Maior economia",
-      description: "10 cores à sua escolha com 100 g cada (1 kg no total). Um estúdio completo de cores sem comprar 10 carretéis.",
+      description: "10 cores × 100 g (1 kg no total).",
       material: "PLA",
       colorCount: 10,
       gramsPerColor: 100,
       totalGrams: 1000,
-      price: 139.00, // Individual: 10 × R$ 16,00 = R$ 160,00 (Economia de R$ 21,00)
+      price: 139.00,
       suggestedColors: [
         "preto", "branco", "cinza", "vermelho", "azul",
         "amarelo", "verde", "rosa", "roxo", "laranja"
@@ -129,8 +121,7 @@ window.StoreConfig = {
     }
   ],
 
-  // 7. CATÁLOGO COMPARTILHADO DE CORES E ESTOQUE FICTÍCIO (em gramas)
-  // Utilizado simultaneamente por: Experimente as Cores, Monte seu Kit e Filamentos de 1 kg.
+  // 8. CATÁLOGO COMPARTILHADO DE CORES E ESTOQUE (em gramas)
   catalog: [
     {
       id: "preto",
@@ -138,12 +129,12 @@ window.StoreConfig = {
       name: "Preto",
       subtitle: "Preto Ônix",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "neutros",
-      hex: "#18181B",
-      hexDark: "#09090B",
-      hexLight: "#3F3F46",
+      hex: "#1C1D22",
+      hexDark: "#0B0C0F",
+      hexLight: "#434652",
       stockGrams: 5000
     },
     {
@@ -152,11 +143,11 @@ window.StoreConfig = {
       name: "Branco",
       subtitle: "Branco Polar",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Fosco",
       category: "neutros",
-      hex: "#F4F4F5",
-      hexDark: "#D4D4D8",
+      hex: "#F2F3F5",
+      hexDark: "#CFD4DC",
       hexLight: "#FFFFFF",
       isLight: true,
       stockGrams: 4500
@@ -167,12 +158,12 @@ window.StoreConfig = {
       name: "Cinza",
       subtitle: "Cinza Titânio",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Fosco",
       category: "neutros",
-      hex: "#71717A",
-      hexDark: "#52525B",
-      hexLight: "#A1A1AA",
+      hex: "#787D87",
+      hexDark: "#50545C",
+      hexLight: "#A6ABB5",
       stockGrams: 3500
     },
     {
@@ -181,12 +172,12 @@ window.StoreConfig = {
       name: "Vermelho",
       subtitle: "Vermelho Carmim",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
-      hex: "#DC2626",
-      hexDark: "#991B1B",
-      hexLight: "#F87171",
+      hex: "#D92626",
+      hexDark: "#961616",
+      hexLight: "#F86666",
       stockGrams: 3000
     },
     {
@@ -195,12 +186,12 @@ window.StoreConfig = {
       name: "Azul",
       subtitle: "Azul Cobalto",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
       hex: "#2563EB",
-      hexDark: "#1D4ED8",
-      hexLight: "#60A5FA",
+      hexDark: "#1A42A8",
+      hexLight: "#6698FA",
       stockGrams: 4000
     },
     {
@@ -209,12 +200,12 @@ window.StoreConfig = {
       name: "Azul-claro",
       subtitle: "Azul Celeste",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
       hex: "#38BDF8",
       hexDark: "#0284C7",
-      hexLight: "#7DD3FC",
+      hexLight: "#8BE0FF",
       stockGrams: 2500
     },
     {
@@ -223,12 +214,12 @@ window.StoreConfig = {
       name: "Amarelo",
       subtitle: "Amarelo Solar",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
-      hex: "#FACC15",
-      hexDark: "#CA8A04",
-      hexLight: "#FEF08A",
+      hex: "#F5C419",
+      hexDark: "#B98A08",
+      hexLight: "#FFE375",
       isLight: true,
       stockGrams: 2500
     },
@@ -238,11 +229,11 @@ window.StoreConfig = {
       name: "Verde",
       subtitle: "Verde Esmeralda",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
       hex: "#10B981",
-      hexDark: "#047857",
+      hexDark: "#057A55",
       hexLight: "#6EE7B7",
       stockGrams: 3000
     },
@@ -252,12 +243,12 @@ window.StoreConfig = {
       name: "Verde-escuro",
       subtitle: "Verde Floresta",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Fosco",
       category: "terrosos",
-      hex: "#166534",
-      hexDark: "#14532D",
-      hexLight: "#22C55E",
+      hex: "#1C5D3A",
+      hexDark: "#103923",
+      hexLight: "#37875B",
       stockGrams: 2000
     },
     {
@@ -266,12 +257,12 @@ window.StoreConfig = {
       name: "Rosa",
       subtitle: "Rosa Magenta",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
       hex: "#EC4899",
-      hexDark: "#BE185D",
-      hexLight: "#F472B6",
+      hexDark: "#B31D63",
+      hexLight: "#F988C0",
       stockGrams: 2500
     },
     {
@@ -280,12 +271,12 @@ window.StoreConfig = {
       name: "Roxo",
       subtitle: "Roxo Ametista",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
       hex: "#7C3AED",
-      hexDark: "#5B21B6",
-      hexLight: "#A78BFA",
+      hexDark: "#521FB0",
+      hexLight: "#B088FA",
       stockGrams: 2500
     },
     {
@@ -294,11 +285,11 @@ window.StoreConfig = {
       name: "Laranja",
       subtitle: "Laranja Tangerina",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Semi-brilho",
       category: "vibrantes",
       hex: "#F97316",
-      hexDark: "#C2410C",
+      hexDark: "#BA440A",
       hexLight: "#FDBA74",
       stockGrams: 2000
     },
@@ -308,12 +299,12 @@ window.StoreConfig = {
       name: "Marrom",
       subtitle: "Marrom Cacau",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Fosco",
       category: "terrosos",
-      hex: "#78350F",
-      hexDark: "#451A03",
-      hexLight: "#B45309",
+      hex: "#7A4322",
+      hexDark: "#4B250F",
+      hexLight: "#A66B44",
       stockGrams: 2000
     },
     {
@@ -322,12 +313,12 @@ window.StoreConfig = {
       name: "Bege",
       subtitle: "Bege Areia",
       material: "PLA",
-      brand: "CromaLab PLA",
+      brand: "CromaLab",
       finish: "Fosco",
       category: "terrosos",
       hex: "#D6C5A7",
-      hexDark: "#A89373",
-      hexLight: "#EFE6D5",
+      hexDark: "#A69271",
+      hexLight: "#EFE5D4",
       isLight: true,
       stockGrams: 2000
     },
@@ -335,14 +326,14 @@ window.StoreConfig = {
       id: "prata",
       sku: "CF-PLA-015",
       name: "Prata",
-      subtitle: "Prata Metálico",
+      subtitle: "Prata Silk",
       material: "PLA",
       brand: "CromaLab Silk",
       finish: "Metálico",
       category: "especiais",
-      hex: "#94A3B8",
-      hexDark: "#475569",
-      hexLight: "#E2E8F0",
+      hex: "#9CA8B8",
+      hexDark: "#536073",
+      hexLight: "#E5ECF4",
       stockGrams: 3000
     },
     {
@@ -354,27 +345,27 @@ window.StoreConfig = {
       brand: "CromaLab Silk",
       finish: "Metálico",
       category: "especiais",
-      hex: "#D97706",
-      hexDark: "#92400E",
-      hexLight: "#FDE68A",
-      stockGrams: 750 // Estoque menor proposital para demonstrar validação de estoque em 1 kg
+      hex: "#D6931E",
+      hexDark: "#8C5808",
+      hexLight: "#FCE08B",
+      stockGrams: 750
     }
   ],
 
-  // 8. CONFIGURAÇÃO DE FRETE SIMULADO (PREPARADO PARA SUPERFRETE)
+  // 9. FRETE SIMULADO (PREPARADO PARA SUPERFRETE)
   shipping: {
-    mode: "SIMULATION", // Futuro: "SUPERFRETE_BACKEND"
-    backendEndpoint: "/api/shipping/superfrete-quote", // Nunca colocar token no front-end!
-    originCep: "01310-100", // CEP de origem fictício e configurável (SP)
-    originCity: "São Paulo - SP",
-    packagingTareGrams: 120, // Peso estimado da caixa + proteção
+    mode: "SIMULATION",
+    backendEndpoint: "/api/shipping/superfrete-quote",
+    originCep: "41820-020",
+    originCity: "Salvador - BA",
+    packagingTareGrams: 120,
     services: [
       {
         id: "pac",
         code: "1",
         name: "PAC",
         carrier: "Correios",
-        description: "Entrega econômica rastreável",
+        description: "Entrega econômica",
         basePrice: 17.90,
         pricePerKg: 7.50,
         minDaysBase: 5,
@@ -385,7 +376,7 @@ window.StoreConfig = {
         code: "2",
         name: "SEDEX",
         carrier: "Correios",
-        description: "Entrega expressa prioritária",
+        description: "Entrega expressa",
         basePrice: 28.90,
         pricePerKg: 13.80,
         minDaysBase: 2,
