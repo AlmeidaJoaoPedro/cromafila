@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" fill="none">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="640" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="50%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FDF2F8"/>
+    </linearGradient>
+    <linearGradient id="nozzleMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="brassTip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Soft backdrop card -->
+  <rect x="16" y="16" width="608" height="468" rx="32" fill="url(#bgGlow)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Subtle technical grid -->
+  <g stroke="#CBD5E1" stroke-width="0.7" opacity="0.45">
+    <line x1="80" y1="16" x2="80" y2="484"/>
+    <line x1="160" y1="16" x2="160" y2="484"/>
+    <line x1="240" y1="16" x2="240" y2="484"/>
+    <line x1="320" y1="16" x2="320" y2="484"/>
+    <line x1="400" y1="16" x2="400" y2="484"/>
+    <line x1="480" y1="16" x2="480" y2="484"/>
+    <line x1="560" y1="16" x2="560" y2="484"/>
+    <line x1="16" y1="100" x2="624" y2="100"/>
+    <line x1="16" y1="180" x2="624" y2="180"/>
+    <line x1="16" y1="260" x2="624" y2="260"/>
+    <line x1="16" y1="340" x2="624" y2="340"/>
+    <line x1="16" y1="420" x2="624" y2="420"/>
+  </g>
+
+  <!-- Filament strand curves flowing into printer head -->
+  <path d="M135 280 C135 120, 240 120, 310 120" stroke="#2563EB" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M210 300 C210 150, 275 130, 315 130" stroke="#EC4899" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M495 280 C495 130, 395 125, 330 125" stroke="#10B981" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M425 310 C425 160, 375 135, 325 135" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+  <!-- 3D Printer Gantry Bar -->
+  <rect x="64" y="88" width="512" height="16" rx="8" fill="#1E293B"/>
+  <rect x="64" y="92" width="512" height="4" rx="2" fill="#475569"/>
+
+  <!-- 3D Printer Extruder Head -->
+  <g filter="url(#softShadow)">
+    <rect x="282" y="72" width="76" height="86" rx="14" fill="url(#nozzleMetal)"/>
+    <rect x="294" y="86" width="52" height="24" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <!-- Cooling fan fins -->
+    <circle cx="320" cy="98" r="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+    <circle cx="320" cy="98" r="3" fill="#38BDF8"/>
+    <!-- Heatsink lines -->
+    <line x1="298" y1="122" x2="342" y2="122" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="298" y1="130" x2="342" y2="130" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="298" y1="138" x2="342" y2="138" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Brass nozzle -->
+    <path d="M308 158H332L325 178H315L308 158Z" fill="url(#brassTip)"/>
+    <circle cx="320" cy="181" r="3.5" fill="#EC4899"/>
+  </g>
+
+  <!-- Printed Multi-color 3D Object on Build Plate -->
+  <g filter="url(#softShadow)">
+    <!-- Build plate -->
+    <path d="M210 286L320 242L430 286L320 330L210 286Z" fill="#1E293B"/>
+    <path d="M210 286L320 330V340L210 296V286Z" fill="#0F172A"/>
+    <path d="M430 286L320 330V340L430 296V286Z" fill="#334155"/>
+    <!-- Layered 3D printed prism -->
+    <rect x="276" y="256" width="88" height="14" rx="7" fill="#2563EB"/>
+    <rect x="282" y="242" width="76" height="14" rx="7" fill="#10B981"/>
+    <rect x="288" y="228" width="64" height="14" rx="7" fill="#F59E0B"/>
+    <rect x="294" y="214" width="52" height="14" rx="7" fill="#EC4899"/>
+    <rect x="302" y="200" width="36" height="14" rx="7" fill="#8B5CF6"/>
+    <!-- Active filament drop -->
+    <line x1="320" y1="183" x2="320" y2="202" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Row of Fractional Filament Coils (Bottom foreground) -->
+  <!-- Coil 1: Blue 100g -->
+  <g transform="translate(62, 315)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="112" height="134" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="56" cy="54" r="34" fill="none" stroke="#1D4ED8" stroke-width="14"/>
+    <circle cx="56" cy="54" r="34" fill="none" stroke="#3B82F6" stroke-width="9" stroke-dasharray="10 3"/>
+    <circle cx="56" cy="54" r="24" fill="none" stroke="#60A5FA" stroke-width="2.5" opacity="0.8"/>
+    <circle cx="56" cy="54" r="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#111827">Azul Cobalto</text>
+    <rect x="30" y="113" width="52" height="15" rx="7.5" fill="#EFF6FF"/>
+    <text x="56" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">100 g</text>
+  </g>
+
+  <!-- Coil 2: Pink 50g -->
+  <g transform="translate(192, 332)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="112" height="134" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="56" cy="54" r="32" fill="none" stroke="#BE185D" stroke-width="12"/>
+    <circle cx="56" cy="54" r="32" fill="none" stroke="#EC4899" stroke-width="8" stroke-dasharray="9 3"/>
+    <circle cx="56" cy="54" r="23" fill="none" stroke="#F472B6" stroke-width="2" opacity="0.8"/>
+    <circle cx="56" cy="54" r="15" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#111827">Rosa Vibrante</text>
+    <rect x="33" y="113" width="46" height="15" rx="7.5" fill="#FDF2F8"/>
+    <text x="56" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#DB2777">50 g</text>
+  </g>
+
+  <!-- Coil 3: Yellow/Amber 250g -->
+  <g transform="translate(336, 332)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="112" height="134" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="56" cy="54" r="35" fill="none" stroke="#D97706" stroke-width="15"/>
+    <circle cx="56" cy="54" r="35" fill="none" stroke="#F59E0B" stroke-width="10" stroke-dasharray="11 3"/>
+    <circle cx="56" cy="54" r="25" fill="none" stroke="#FCD34D" stroke-width="2.5" opacity="0.85"/>
+    <circle cx="56" cy="54" r="13" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#111827">Amarelo Solar</text>
+    <rect x="30" y="113" width="52" height="15" rx="7.5" fill="#FFFBEB"/>
+    <text x="56" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#D97706">250 g</text>
+  </g>
+
+  <!-- Coil 4: Emerald Green 500g -->
+  <g transform="translate(466, 315)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="112" height="134" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="56" cy="54" r="36" fill="none" stroke="#047857" stroke-width="16"/>
+    <circle cx="56" cy="54" r="36" fill="none" stroke="#10B981" stroke-width="11" stroke-dasharray="12 3"/>
+    <circle cx="56" cy="54" r="25" fill="none" stroke="#6EE7B7" stroke-width="2.5" opacity="0.8"/>
+    <circle cx="56" cy="54" r="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#111827">Verde Esmeralda</text>
+    <rect x="30" y="113" width="52" height="15" rx="7.5" fill="#ECFDF5"/>
+    <text x="56" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#059669">500 g</text>
+  </g>
+
+  <!-- Floating Palette Badge -->
+  <g transform="translate(422, 34)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="180" height="44" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="22" cy="22" r="7" fill="#111827"/>
+    <circle cx="34" cy="22" r="7" fill="#2563EB"/>
+    <circle cx="46" cy="22" r="7" fill="#EC4899"/>
+    <circle cx="58" cy="22" r="7" fill="#10B981"/>
+    <text x="74" y="19" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#111827">Sua Paleta PLA</text>
+    <text x="74" y="32" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748B">1.75 mm • ±0.02 mm</text>
+  </g>
+</svg>
