@@ -1,9 +1,10 @@
 /**
  * ============================================================================
- * CONTROLADOR DA PÁGINA DE PAGAMENTO VIA PIX — pix.js
+ * PÁGINA DE PAGAMENTO VIA PIX — pix.js
  * ============================================================================
- * Exibe chave Pix, botão de copiar, valor total com desconto Pix, código do
- * pedido e instruções. NÃO simula nem afirma confirmação de pagamento.
+ * Renderiza QR Code EMV real, Pix Copia e Cola, chave Pix, valor com 5% OFF,
+ * código do pedido, instruções e bloco de pós-venda.
+ * Não simula nem afirma confirmação automática de pagamento.
  */
 
 (function () {
@@ -18,10 +19,7 @@
     const g = Number(grams || 0);
     if (g >= 1000) {
       const kg = g / 1000;
-      const formatted = Number.isInteger(kg)
-        ? String(kg)
-        : kg.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
-      return `${formatted} kg`;
+      return `${Number.isInteger(kg) ? kg : kg.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} kg`;
     }
     return `${g} g`;
   }
@@ -90,7 +88,7 @@
         return true;
       } catch (e) {
         ta.remove();
-        showToast("Não foi possível copiar automaticamente. Copie a chave manualmente.", "error");
+        showToast("Selecione e copie o código manualmente.", "error");
         return false;
       }
     }
@@ -135,19 +133,26 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     const contactEl = document.getElementById("pix-footer-contact");
-    if (contactEl) contactEl.textContent = `WhatsApp: ${brand.whatsappDisplay}`;
+    if (contactEl) contactEl.textContent = `Atendimento: ${brand.supportHours} • WhatsApp ${brand.whatsappDisplay}`;
+
+    const repCode = config.repurchaseCouponCode || "PALETA10";
+    const repEl = document.getElementById("postsale-coupon-code");
+    if (repEl) repEl.textContent = repCode;
+    document.getElementById("copy-repurchase-coupon-btn")?.addEventListener("click", () => {
+      copyText(repCode, `Cupom ${repCode} copiado!`);
+    });
   }
 
   function buildReceiptWhatsAppUrl(config, order, orderCode) {
     const waNumber = String(config.brand.whatsappNumber || "").replace(/\D/g, "");
     const lines = [
-      `Olá, *${config.brand.fullName}*! Estou enviando o comprovante do pagamento via Pix:`
+      `Olá, *${config.brand.fullName}*! Segue o comprovante do meu pagamento via Pix:`
     ];
     if (orderCode) lines.push(`*Pedido:* #${orderCode}`);
     if (order?.customer?.name) lines.push(`*Cliente:* ${order.customer.name}`);
-    if (order && typeof order.total === "number") lines.push(`*Valor total:* ${formatBRL(order.total)}`);
+    if (order && typeof order.total === "number") lines.push(`*Valor pago no Pix:* ${formatBRL(order.total)}`);
     lines.push("");
-    lines.push("Segue o comprovante em anexo para conferência.");
+    lines.push("Aguardo a confirmação e o código de rastreio.");
     return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
@@ -179,20 +184,28 @@
     document.getElementById("pix-summary-weight").textContent = formatWeight(order.totalWeightGrams);
     document.getElementById("pix-summary-subtotal").textContent = formatBRL(order.subtotal);
 
-    const discRow = document.getElementById("pix-summary-discount-row");
-    const pixDisc = Number(order.pixDiscount || 0);
-    if (pixDisc > 0) {
-      discRow.hidden = false;
-      document.getElementById("pix-summary-discount").textContent = `- ${formatBRL(pixDisc)}`;
+    const couponRow = document.getElementById("pix-summary-coupon-row");
+    if (order.couponDiscount > 0) {
+      couponRow.hidden = false;
+      document.getElementById("pix-summary-coupon-label").textContent = `Cupom (${order.couponCode || ""})`;
+      document.getElementById("pix-summary-coupon").textContent = `- ${formatBRL(order.couponDiscount)}`;
     } else {
-      discRow.hidden = true;
+      couponRow.hidden = true;
     }
 
     const shipName = order.shipping?.name ? `(${order.shipping.name})` : "";
-    const shipPrice = Number(order.shipping?.price || 0);
     document.getElementById("pix-summary-shipping-method").textContent = shipName;
     document.getElementById("pix-summary-shipping").textContent =
-      shipPrice === 0 ? "Grátis" : formatBRL(shipPrice);
+      order.shipping?.price === 0 ? "Grátis" : formatBRL(order.shipping?.price || 0);
+
+    const pixDiscRow = document.getElementById("pix-summary-pix-disc-row");
+    if (order.pixDiscount > 0) {
+      pixDiscRow.hidden = false;
+      document.getElementById("pix-summary-pix-disc").textContent = `- ${formatBRL(order.pixDiscount)}`;
+    } else {
+      pixDiscRow.hidden = true;
+    }
+
     document.getElementById("pix-summary-total").textContent = formatBRL(order.total);
 
     if (order.customer) {
@@ -232,6 +245,7 @@
     emptyState.hidden = true;
     orderView.hidden = false;
 
+    // 1. Código do pedido
     if (effectiveOrderCode) {
       document.getElementById("pix-order-id-box").hidden = false;
       document.getElementById("pix-order-code").textContent = `#${effectiveOrderCode}`;
@@ -244,66 +258,99 @@
       document.getElementById("pix-order-date").textContent = `Gerado em ${formatDateTime(activeOrder.createdAt)}`;
     }
 
+    // 2. Valor total do pedido
     if (activeOrder && typeof activeOrder.total === "number") {
       document.getElementById("pix-amount-card").hidden = false;
       document.getElementById("pix-total-value").textContent = formatBRL(activeOrder.total);
 
-      const parts = [`Produtos: ${formatBRL(activeOrder.subtotal)}`];
+      const discPill = document.getElementById("pix-discount-pill");
       if (activeOrder.pixDiscount > 0) {
-        parts.push(`Desconto Pix: -${formatBRL(activeOrder.pixDiscount)}`);
+        discPill.textContent = `Economia de ${formatBRL(activeOrder.pixDiscount)}`;
+        discPill.hidden = false;
+      } else {
+        discPill.hidden = true;
       }
+
+      const parts = [`Produtos: ${formatBRL(activeOrder.subtotal)}`];
+      if (activeOrder.couponDiscount > 0) parts.push(`Cupom: -${formatBRL(activeOrder.couponDiscount)}`);
       if (activeOrder.shipping) {
-        const sp = Number(activeOrder.shipping.price || 0);
-        parts.push(`Frete (${activeOrder.shipping.name}): ${sp === 0 ? "Grátis" : formatBRL(sp)}`);
+        parts.push(
+          `Frete (${activeOrder.shipping.name}): ${activeOrder.shipping.price === 0 ? "Grátis" : formatBRL(activeOrder.shipping.price)}`
+        );
       }
       document.getElementById("pix-amount-breakdown").textContent = parts.join(" • ");
 
       const step2 = document.getElementById("pix-step-2-text");
       if (step2) {
-        step2.innerHTML = `Abra a área Pix do seu banco, cole a chave, confira o recebedor e informe o valor exato de <strong>${formatBRL(activeOrder.total)}</strong>.`;
+        step2.innerHTML = `Confira o recebedor (<strong>${escapeHtml(config.payment.pixRecipient)}</strong>) e o valor exato de <strong>${formatBRL(activeOrder.total)}</strong> antes de confirmar no banco.`;
       }
     }
 
+    // 3. QR Code EMV real + Copia e Cola + Chave Pix
     const payment = config.payment || {};
-    const pixKeyPanel = document.getElementById("pix-key-panel");
-    const pixUnavailable = document.getElementById("pix-key-unavailable");
+    const qrPanel = document.getElementById("pix-qr-panel");
+    const unavailable = document.getElementById("pix-key-unavailable");
 
-    if (isValidConfiguredPixKey(payment.pixKey)) {
+    if (isValidConfiguredPixKey(payment.pixKey) && window.PixQRModule) {
       const cleanKey = String(payment.pixKey).trim();
-      pixKeyPanel.hidden = false;
-      pixUnavailable.hidden = true;
+      qrPanel.hidden = false;
+      unavailable.hidden = true;
 
-      const typeText = payment.pixKeyType ? `Chave Pix (${payment.pixKeyType})` : "Chave Pix";
-      document.getElementById("pix-key-type-label").textContent = typeText;
+      const brCode = window.PixQRModule.buildPixPayload({
+        pixKey: cleanKey,
+        merchantName: payment.pixRecipient || config.brand.fullName,
+        merchantCity: payment.pixMerchantCity || "Salvador",
+        amount: activeOrder ? activeOrder.total : undefined,
+        txid: effectiveOrderCode || "CROMAFILA"
+      });
+
+      document.getElementById("pix-qr-container").innerHTML =
+        window.PixQRModule.renderQRCodeSVG(brCode, 4);
+      document.getElementById("pix-brcode-text").textContent = brCode;
+      document.getElementById("pix-key-type-label").textContent = `Chave Pix (${payment.pixKeyType || "CPF"})`;
       document.getElementById("pix-recipient-name").textContent = payment.pixRecipient || config.brand.fullName;
       document.getElementById("pix-key-text").textContent = cleanKey;
 
-      const copyBtn = document.getElementById("pix-copy-key-btn");
-      copyBtn?.addEventListener("click", async () => {
-        const ok = await copyText(cleanKey, "Chave Pix copiada!");
-        if (ok && copyBtn) {
-          const original = copyBtn.textContent;
-          copyBtn.textContent = "Chave copiada ✓";
-          copyBtn.disabled = true;
+      const copyBrBtn = document.getElementById("pix-copy-brcode-btn");
+      copyBrBtn?.addEventListener("click", async () => {
+        const ok = await copyText(brCode, "Pix Copia e Cola copiado!");
+        if (ok && copyBrBtn) {
+          const orig = copyBrBtn.textContent;
+          copyBrBtn.textContent = "Copiado ✓";
+          copyBrBtn.disabled = true;
           setTimeout(() => {
-            copyBtn.textContent = original;
-            copyBtn.disabled = false;
+            copyBrBtn.textContent = orig;
+            copyBrBtn.disabled = false;
+          }, 2200);
+        }
+      });
+
+      const copyKeyBtn = document.getElementById("pix-copy-key-btn");
+      copyKeyBtn?.addEventListener("click", async () => {
+        const ok = await copyText(cleanKey, "Chave Pix copiada!");
+        if (ok && copyKeyBtn) {
+          const orig = copyKeyBtn.textContent;
+          copyKeyBtn.textContent = "Copiada ✓";
+          copyKeyBtn.disabled = true;
+          setTimeout(() => {
+            copyKeyBtn.textContent = orig;
+            copyKeyBtn.disabled = false;
           }, 2200);
         }
       });
     } else {
-      pixKeyPanel.hidden = true;
-      pixUnavailable.hidden = false;
+      qrPanel.hidden = true;
+      unavailable.hidden = false;
     }
 
+    // 4. Botão de comprovante / acompanhamento no WhatsApp
     document.getElementById("pix-send-receipt-btn")?.addEventListener("click", () => {
       window.open(buildReceiptWhatsAppUrl(config, activeOrder, effectiveOrderCode), "_blank", "noopener,noreferrer");
     });
 
+    // 5. Resumo lateral
     if (activeOrder) {
       renderOrderSummary(activeOrder);
-    } else {
-      orderView.classList.add("single-col");
     }
   }
 

@@ -2,70 +2,92 @@
  * ============================================================================
  * CONFIGURAÇÕES CENTRALIZADAS — CROMAFILA 3D
  * ============================================================================
- * Altere neste único arquivo: marca, contatos, chave Pix, preços, frete grátis,
- * kits prontos, catálogo de cores, estoque e IDs de analytics.
+ * Edite este único arquivo para configurar marca, Pix, Link de Cartão,
+ * cupons, preços, cores, estoque, frete, atendimento e Analytics (GA4 / Meta).
  */
 
 window.StoreConfig = {
-  // 1. IDENTIDADE DA MARCA E CONTATOS
+  // 1. IDENTIDADE DA MARCA, CONTATO E REDES SOCIAIS
   brand: {
     name: "CromaFila",
     accent: "3D",
     fullName: "CromaFila 3D",
     tagline: "Você escolhe as cores. Você escolhe as quantidades. Nós montamos sua paleta.",
     logoPath: "assets/icons/logo-mark.svg",
+    siteUrl: "https://almeidajoaopedro.github.io/cromafila/",
     email: "jpedro.amsilva@gmail.com",
     whatsappNumber: "5571992905495",
     whatsappDisplay: "(71) 99290-5495",
     instagramHandle: "@cromafila3d",
-    instagramUrl: "",
-    businessHours: "Seg a Sáb, 9h às 19h",
-    cityState: "Salvador - BA",
-    dispatchHeadline: "Envio em até 24h úteis para Salvador e região",
-    // Preencha quando formalizar/quiser exibir o CNPJ/MEI no rodapé
-    legalEntity: "CromaFila 3D • Salvador, BA"
+    instagramUrl: "https://instagram.com/",
+    supportHours: "Seg a Sex, 9h às 18h • Sáb, 9h às 13h",
+    location: "Salvador - BA"
   },
 
-  // 2. PAGAMENTO (PIX REAL + LINK SEGURO DE CARTÃO VIA WHATSAPP)
+  // 2. PAGAMENTO (PIX COM DESCONTO + CARTÃO VIA LINK SEGURO)
   payment: {
+    // Chave Pix real (CPF) utilizada no QR Code EMV e Copia e Cola
     pixKey: "05599460584",
     pixKeyType: "CPF",
     pixRecipient: "João Pedro Almeida",
-    pixDiscountPercent: 5,
+    pixMerchantCity: "Salvador",
+    pixDiscountPercent: 5, // 5% OFF no Pix
+
+    // Cartão de Crédito via link seguro de pagamento (Mercado Pago, Pagar.me ou Stripe)
+    // Nunca colete número/CVV de cartão em formulário próprio sem gateway certificado.
+    cardProviderName: "Mercado Pago",
     cardMaxInstallments: 6,
-    cardProviderName: "Mercado Pago"
+    // Cole aqui o link do seu checkout/link de pagamento (quando usar link fixo ou portal)
+    // Se ficar vazio, o cliente é direcionado para receber o link seguro exato do pedido no WhatsApp.
+    cardPaymentLink: ""
   },
 
-  // 3. ANALYTICS E PIXEL (preencha os IDs para ativar automaticamente)
+  // 3. CUPONS DE DESCONTO (INCLUINDO CUPOM DE RECOMPRA PÓS-VENDA)
+  coupons: {
+    PALETA10: {
+      code: "PALETA10",
+      percent: 10,
+      minSubtotal: 50,
+      description: "10% OFF para recompra (pedidos a partir de R$ 50)"
+    },
+    BEMVINDO5: {
+      code: "BEMVINDO5",
+      percent: 5,
+      minSubtotal: 0,
+      description: "5% OFF na sua compra"
+    }
+  },
+  repurchaseCouponCode: "PALETA10",
+
+  // 4. ANALYTICS & MARKETING (GA4 + META PIXEL)
+  // Preencha os IDs reais abaixo para ativar automaticamente sem alterar o HTML.
   analytics: {
-    ga4Id: "",        // Ex: "G-XXXXXXXXXX"
-    metaPixelId: ""   // Ex: "123456789012345"
+    ga4MeasurementId: "", // Ex: "G-XXXXXXXXXX"
+    metaPixelId: ""       // Ex: "123456789012345"
   },
 
-  // 4. CHAVES DE PERSISTÊNCIA (localStorage / sessionStorage)
+  // 5. PERSISTÊNCIA (localStorage)
   storageKeys: {
     cart: "cromafila_cart_v3",
+    cartMeta: "cromafila_cart_meta_v3",
     builderDraft: "cromafila_builder_draft_v3",
     experimentDraft: "cromafila_experiment_draft_v3",
-    shippingState: "cromafila_shipping_v3",
     pendingPixOrder: "cromafila_pending_pix_order_v3"
   },
 
-  // 5. ESPECIFICAÇÕES TÉCNICAS DO MATERIAL
+  // 6. MATERIAIS
   materials: {
     PLA: {
       id: "PLA",
-      name: "PLA Premium",
+      name: "PLA",
       diameter: "1.75 mm",
       tolerance: "±0.02 mm",
       printTemp: "195–215 °C",
-      bedTemp: "50–60 °C",
-      metersPer50g: "~16,5 m",
-      compatibility: "Bambu Lab (A1, P1, X1 e AMS), Creality, Elegoo, Anycubic e impressoras FDM 1.75 mm"
+      bedTemp: "50–60 °C"
     }
   },
 
-  // 6. TABELA DE PRECIFICAÇÃO PROGRESSIVA POR COR (em R$)
+  // 7. PRECIFICAÇÃO PROGRESSIVA POR FAIXA DE PESO (em R$)
   pricing: {
     PLA: {
       50: 10.00,
@@ -85,7 +107,7 @@ window.StoreConfig = {
     { grams: 1000, label: "1 kg", ariaLabel: "1 quilo" }
   ],
 
-  // 7. BÔNUS AUTOMÁTICO PARA PALETAS PERSONALIZADAS ("Monte Livre")
+  // 8. BÔNUS PARA PALETAS PERSONALIZADAS ("Monte seu Kit")
   customPaletteDiscount: {
     enabled: true,
     minColors: 4,
@@ -94,62 +116,13 @@ window.StoreConfig = {
     label: "Desconto Paleta (5%)"
   },
 
-  // 8. KITS PRONTOS COM 1 CLIQUE (combate paralisia de escolha)
-  readyKits: [
-    {
-      id: "ready-teste-50g",
-      kitId: "kit-mini",
-      name: "Kit Teste 50 g",
-      badge: "Porta de entrada",
-      subtitle: "5 cores × 50 g (250 g)",
-      description: "Ideal para o primeiro pedido, chaveiros e detalhes multicoloridos.",
-      colors: ["preto", "branco", "vermelho", "azul", "amarelo"],
-      gramsPerColor: 50,
-      price: 45.00
-    },
-    {
-      id: "ready-iniciante",
-      kitId: "kit-experimente",
-      name: "Kit Iniciante",
-      badge: "Mais vendido",
-      featured: true,
-      subtitle: "5 cores × 100 g (500 g)",
-      description: "As 5 cores essenciais que resolvem 80% dos projetos 3D.",
-      colors: ["preto", "branco", "cinza", "azul", "vermelho"],
-      gramsPerColor: 100,
-      price: 72.00
-    },
-    {
-      id: "ready-terra",
-      kitId: "kit-experimente",
-      name: "Kit Terra & Decoração",
-      badge: "Estética fosca",
-      subtitle: "5 cores × 100 g (500 g)",
-      description: "Tons neutros e naturais para vasos, organizadores e arquitetura.",
-      colors: ["preto", "branco", "bege", "marrom", "verde-escuro"],
-      gramsPerColor: 100,
-      price: 72.00
-    },
-    {
-      id: "ready-vibrante",
-      kitId: "kit-experimente",
-      name: "Kit Vibrante",
-      badge: "Multicolorido",
-      subtitle: "5 cores × 100 g (500 g)",
-      description: "Cores vivas para colecionáveis, peças criativas e placas.",
-      colors: ["rosa", "azul-claro", "amarelo", "roxo", "laranja"],
-      gramsPerColor: 100,
-      price: 72.00
-    }
-  ],
-
-  // 9. KITS PERSONALIZÁVEIS COM DESCONTO
+  // 9. KITS "EXPERIMENTE AS CORES" (mesmo catálogo e estoque)
   presetKits: [
     {
       id: "kit-mini",
       name: "Kit Mini",
-      badge: "A partir de R$ 45",
-      description: "5 cores à sua escolha × 50 g (250 g total).",
+      badge: "Para testar",
+      description: "5 cores × 50 g (250 g no total).",
       material: "PLA",
       colorCount: 5,
       gramsPerColor: 50,
@@ -162,7 +135,7 @@ window.StoreConfig = {
       name: "Kit Experimente",
       badge: "Mais popular",
       featured: true,
-      description: "5 cores à sua escolha × 100 g (500 g total).",
+      description: "5 cores × 100 g (500 g no total).",
       material: "PLA",
       colorCount: 5,
       gramsPerColor: 100,
@@ -174,7 +147,7 @@ window.StoreConfig = {
       id: "kit-multicolor",
       name: "Kit Multicolor",
       badge: "Maior economia",
-      description: "10 cores à sua escolha × 100 g (1 kg total).",
+      description: "10 cores × 100 g (1 kg no total).",
       material: "PLA",
       colorCount: 10,
       gramsPerColor: 100,
@@ -188,8 +161,6 @@ window.StoreConfig = {
   ],
 
   // 10. CATÁLOGO COMPARTILHADO DE CORES E ESTOQUE (em gramas)
-  // Dica: quando tirar fotos reais, basta preencher photoUrl: "assets/images/preto.jpg"
-  lowStockThresholdGrams: 1000,
   catalog: [
     {
       id: "preto",
@@ -203,7 +174,6 @@ window.StoreConfig = {
       hex: "#1C1D22",
       hexDark: "#0B0C0F",
       hexLight: "#434652",
-      photoUrl: "",
       stockGrams: 5000
     },
     {
@@ -219,7 +189,6 @@ window.StoreConfig = {
       hexDark: "#CFD4DC",
       hexLight: "#FFFFFF",
       isLight: true,
-      photoUrl: "",
       stockGrams: 4500
     },
     {
@@ -234,7 +203,6 @@ window.StoreConfig = {
       hex: "#787D87",
       hexDark: "#50545C",
       hexLight: "#A6ABB5",
-      photoUrl: "",
       stockGrams: 3500
     },
     {
@@ -249,7 +217,6 @@ window.StoreConfig = {
       hex: "#D92626",
       hexDark: "#961616",
       hexLight: "#F86666",
-      photoUrl: "",
       stockGrams: 3000
     },
     {
@@ -264,7 +231,6 @@ window.StoreConfig = {
       hex: "#2563EB",
       hexDark: "#1A42A8",
       hexLight: "#6698FA",
-      photoUrl: "",
       stockGrams: 4000
     },
     {
@@ -279,7 +245,6 @@ window.StoreConfig = {
       hex: "#38BDF8",
       hexDark: "#0284C7",
       hexLight: "#8BE0FF",
-      photoUrl: "",
       stockGrams: 2500
     },
     {
@@ -295,7 +260,6 @@ window.StoreConfig = {
       hexDark: "#B98A08",
       hexLight: "#FFE375",
       isLight: true,
-      photoUrl: "",
       stockGrams: 2500
     },
     {
@@ -310,7 +274,6 @@ window.StoreConfig = {
       hex: "#10B981",
       hexDark: "#057A55",
       hexLight: "#6EE7B7",
-      photoUrl: "",
       stockGrams: 3000
     },
     {
@@ -325,8 +288,7 @@ window.StoreConfig = {
       hex: "#1C5D3A",
       hexDark: "#103923",
       hexLight: "#37875B",
-      photoUrl: "",
-      stockGrams: 900
+      stockGrams: 2000
     },
     {
       id: "rosa",
@@ -340,7 +302,6 @@ window.StoreConfig = {
       hex: "#EC4899",
       hexDark: "#B31D63",
       hexLight: "#F988C0",
-      photoUrl: "",
       stockGrams: 2500
     },
     {
@@ -355,7 +316,6 @@ window.StoreConfig = {
       hex: "#7C3AED",
       hexDark: "#521FB0",
       hexLight: "#B088FA",
-      photoUrl: "",
       stockGrams: 2500
     },
     {
@@ -370,7 +330,6 @@ window.StoreConfig = {
       hex: "#F97316",
       hexDark: "#BA440A",
       hexLight: "#FDBA74",
-      photoUrl: "",
       stockGrams: 2000
     },
     {
@@ -385,7 +344,6 @@ window.StoreConfig = {
       hex: "#7A4322",
       hexDark: "#4B250F",
       hexLight: "#A66B44",
-      photoUrl: "",
       stockGrams: 2000
     },
     {
@@ -401,7 +359,6 @@ window.StoreConfig = {
       hexDark: "#A69271",
       hexLight: "#EFE5D4",
       isLight: true,
-      photoUrl: "",
       stockGrams: 2000
     },
     {
@@ -416,7 +373,6 @@ window.StoreConfig = {
       hex: "#9CA8B8",
       hexDark: "#536073",
       hexLight: "#E5ECF4",
-      photoUrl: "",
       stockGrams: 3000
     },
     {
@@ -431,26 +387,25 @@ window.StoreConfig = {
       hex: "#D6931E",
       hexDark: "#8C5808",
       hexLight: "#FCE08B",
-      photoUrl: "",
       stockGrams: 750
     }
   ],
 
-  // 11. FRETE E REGRA DE FRETE GRÁTIS (pronto para plugar SuperFrete / Melhor Envio)
+  // 11. FRETE (ESTIMATIVA POR CEP + PREPARADO PARA SUPERFRETE BACKEND)
   shipping: {
     mode: "ESTIMATE", // Futuro: "SUPERFRETE_BACKEND"
     backendEndpoint: "/api/shipping/superfrete-quote",
     originCep: "41820-020",
     originCity: "Salvador - BA",
-    freeShippingThreshold: 199.00,
     packagingTareGrams: 120,
+    freeShippingMinSubtotal: 0, // Defina um valor (ex: 220) se quiser frete grátis acima de X
     services: [
       {
         id: "pac",
         code: "1",
         name: "PAC",
         carrier: "Correios",
-        description: "Entrega econômica com rastreio",
+        description: "Entrega econômica rastreável",
         basePrice: 17.90,
         pricePerKg: 7.50,
         minDaysBase: 5,
@@ -461,7 +416,7 @@ window.StoreConfig = {
         code: "2",
         name: "SEDEX",
         carrier: "Correios",
-        description: "Entrega expressa com rastreio",
+        description: "Entrega expressa rastreável",
         basePrice: 28.90,
         pricePerKg: 13.80,
         minDaysBase: 2,

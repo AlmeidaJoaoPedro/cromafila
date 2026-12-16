@@ -217,59 +217,6 @@ window.CartModule = (function () {
    * Adiciona um Kit da seção "Experimente as Cores".
    * Evita duplicação quando o mesmo kit possui exatamente a mesma combinação de cores.
    */
-
-  /**
-   * Adiciona um Kit Pronto com 1 clique (compartilha o mesmo estoque unificado).
-   */
-  function addReadyKit(readyKitId) {
-    const Catalog = window.CatalogModule;
-    const rk = Catalog.getReadyKits().find((k) => k.id === readyKitId);
-    if (!rk) return { ok: false, message: "Kit não encontrado." };
-
-    const deltaMap = {};
-    const resolvedColors = [];
-    for (const color of rk.resolvedColors) {
-      deltaMap[color.id] = (deltaMap[color.id] || 0) + rk.gramsPerColor;
-      resolvedColors.push({
-        colorId: color.id,
-        name: color.name,
-        hex: color.hex,
-        isLight: Boolean(color.isLight),
-        grams: rk.gramsPerColor,
-        price: Number((rk.price / rk.resolvedColors.length).toFixed(2))
-      });
-    }
-
-    const check = validateStockDelta(deltaMap);
-    if (!check.ok) return check;
-
-    const signature = `ready-kit:${rk.id}`;
-    const existing = items.find((i) => i.signature === signature);
-
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      items.push({
-        id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        signature,
-        type: "preset-kit",
-        badge: "Kit Pronto",
-        kitId: rk.kitId,
-        readyKitId: rk.id,
-        material: "PLA",
-        title: `${rk.name} (${rk.resolvedColors.length} cores × ${rk.gramsPerColor} g)`,
-        colors: resolvedColors,
-        unitPrice: rk.price,
-        unitWeightGrams: rk.totalGrams,
-        unitDiscount: rk.savings,
-        quantity: 1
-      });
-    }
-
-    notify();
-    return { ok: true, message: `${rk.name} adicionado ao carrinho!` };
-  }
-
   function addPresetKit(kitId, selectedColorIds) {
     const Catalog = window.CatalogModule;
     const kit = Catalog.getPresetKitById(kitId);
@@ -506,7 +453,6 @@ window.CartModule = (function () {
     getSummary,
     getColorUsageMap,
     addSpool1Kg,
-    addReadyKit,
     addPresetKit,
     addCustomKit,
     updateQuantity,

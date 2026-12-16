@@ -90,35 +90,6 @@ window.CatalogModule = (function () {
     });
   }
 
-
-  function getReadyKits() {
-    const spoolPrice = getPriceForWeight(1000, "PLA");
-    return (getConfig().readyKits || []).map((rk) => {
-      const resolvedColors = rk.colors
-        .map((cid) => getColorById(cid))
-        .filter(Boolean);
-      const totalGrams = rk.colors.length * rk.gramsPerColor;
-      const individualTotal = Number(
-        (getPriceForWeight(rk.gramsPerColor, "PLA") * rk.colors.length).toFixed(2)
-      );
-      const fullSpoolsCost = Number((spoolPrice * rk.colors.length).toFixed(2));
-      const savings = Math.max(0, Number((individualTotal - rk.price).toFixed(2)));
-      return {
-        ...rk,
-        resolvedColors,
-        totalGrams,
-        individualTotal,
-        fullSpoolsCost,
-        savings
-      };
-    });
-  }
-
-  function isLowStock(availableGrams) {
-    const threshold = Number(getConfig().lowStockThresholdGrams || 1000);
-    return availableGrams > 0 && availableGrams <= threshold;
-  }
-
   function getPresetKitById(kitId) {
     return getPresetKits().find((k) => k.id === kitId) || null;
   }
@@ -471,8 +442,6 @@ window.CatalogModule = (function () {
     getPriceForWeight,
     getPricePerGram,
     getTierSavingsPercent,
-    getReadyKits,
-    isLowStock,
     getPresetKits,
     getPresetKitById,
     getAvailableStockGrams,

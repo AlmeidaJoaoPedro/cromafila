@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pagamento via Pix — CromaFila 3D</title>
-  <meta name="description" content="Conclua o pagamento do seu pedido via Pix na CromaFila 3D." />
+  <meta name="description" content="Finalize seu pagamento via Pix com QR Code ou Copia e Cola na CromaFila 3D." />
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="pix-page-body">
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Voltar para a CromaFila 3D">
+      <a href="index.html" class="brand-logo" aria-label="Voltar para a loja">
         <img src="assets/icons/logo-mark.svg" alt="Logotipo CromaFila 3D" class="brand-mark" id="pix-header-logo" />
         <span class="brand-wordmark">
           <span data-brand-name>CromaFila</span><span class="brand-accent" data-brand-accent>3D</span>
@@ -27,18 +27,19 @@
   <main class="pix-page-main">
     <div class="container">
       <div id="pix-order-view" class="pix-layout" hidden>
+        <!-- Coluna Principal: QR Code, Copia e Cola, Chave Pix, Valor e Instruções -->
         <section class="pix-main-card" aria-labelledby="pix-page-title">
           <div class="pix-status-row">
             <span class="pix-status-badge">
               <span class="pix-status-dot" aria-hidden="true"></span>
-              Aguardando pagamento via Pix
+              Aguardando confirmação do pagamento
             </span>
             <span class="pix-order-date" id="pix-order-date"></span>
           </div>
 
-          <h1 class="pix-page-title" id="pix-page-title">Finalize seu pagamento via Pix</h1>
+          <h1 class="pix-page-title" id="pix-page-title">Pague com Pix e garanta 5% OFF</h1>
 
-          <!-- Código do pedido -->
+          <!-- Código do Pedido -->
           <div class="pix-order-id-box" id="pix-order-id-box" hidden>
             <span class="pix-meta-label">Código do pedido</span>
             <div class="pix-order-id-row">
@@ -47,73 +48,93 @@
             </div>
           </div>
 
-          <!-- Valor total a pagar -->
+          <!-- Valor Total com Desconto Pix -->
           <div class="pix-amount-card" id="pix-amount-card" hidden>
-            <span class="pix-amount-label">Valor total a pagar via Pix</span>
+            <div class="pix-amount-top">
+              <span class="pix-amount-label">Valor total no Pix (5% OFF aplicado)</span>
+              <span class="savings-pill" id="pix-discount-pill"></span>
+            </div>
             <strong class="pix-amount-value" id="pix-total-value">R$ 0,00</strong>
             <div class="pix-amount-breakdown" id="pix-amount-breakdown"></div>
           </div>
 
-          <!-- Chave Pix -->
-          <div class="pix-key-panel" id="pix-key-panel">
-            <div class="pix-key-header">
-              <div>
-                <span class="pix-meta-label" id="pix-key-type-label">Chave Pix (CPF)</span>
-                <strong class="pix-recipient-name" id="pix-recipient-name"></strong>
-              </div>
-              <span class="pix-tag">Pix</span>
+          <!-- QR Code Real + Pix Copia e Cola -->
+          <div class="pix-qr-panel" id="pix-qr-panel">
+            <div class="pix-qr-col">
+              <div class="pix-qr-frame" id="pix-qr-container"></div>
+              <small class="pix-qr-caption">Escaneie com o app do seu banco</small>
             </div>
 
-            <div class="pix-key-copy-row">
-              <code class="pix-key-text" id="pix-key-text"></code>
-              <button type="button" class="btn btn-primary" id="pix-copy-key-btn">
-                Copiar chave Pix
-              </button>
+            <div class="pix-codes-col">
+              <!-- Pix Copia e Cola (EMV BR Code) -->
+              <div class="pix-code-block">
+                <span class="pix-meta-label">Pix Copia e Cola</span>
+                <div class="pix-key-copy-row compact">
+                  <code class="pix-key-text truncate" id="pix-brcode-text"></code>
+                  <button type="button" class="btn btn-primary btn-sm" id="pix-copy-brcode-btn">
+                    Copiar código
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chave Pix Manual -->
+              <div class="pix-code-block">
+                <div class="pix-key-inline-meta">
+                  <span class="pix-meta-label" id="pix-key-type-label">Chave Pix (CPF)</span>
+                  <strong class="pix-recipient-small" id="pix-recipient-name"></strong>
+                </div>
+                <div class="pix-key-copy-row compact">
+                  <code class="pix-key-text" id="pix-key-text"></code>
+                  <button type="button" class="btn btn-secondary btn-sm" id="pix-copy-key-btn">
+                    Copiar chave
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
+          <!-- Fallback limpo caso chave inválida -->
           <div class="pix-unavailable-box" id="pix-key-unavailable" hidden>
             <strong>Chave Pix indisponível no momento</strong>
-            <p>
-              Para concluir seu pagamento via Pix, solicite a chave diretamente pelo nosso WhatsApp informando o código do seu pedido.
-            </p>
+            <p>Solicite os dados de pagamento pelo nosso WhatsApp informando o código do pedido.</p>
           </div>
 
           <!-- Instruções simples -->
           <div class="pix-instructions">
-            <h2>Como concluir o pagamento</h2>
+            <h2>Como concluir seu pagamento</h2>
             <ol class="pix-steps-list">
               <li>
                 <span class="pix-step-num">1</span>
                 <div>
-                  <strong>Copie a chave Pix</strong>
-                  <p>Toque no botão acima para copiar a chave sem risco de erro.</p>
+                  <strong>Escaneie o QR Code ou copie o código Pix</strong>
+                  <p>No app do seu banco, escolha <em>Pix → Pagar com QR Code</em> ou <em>Pix Copia e Cola</em>.</p>
                 </div>
               </li>
               <li>
                 <span class="pix-step-num">2</span>
                 <div>
-                  <strong>Faça a transferência no app do seu banco</strong>
-                  <p id="pix-step-2-text">Abra a área Pix do seu banco, cole a chave, confira o nome do recebedor e informe o valor total do pedido.</p>
+                  <strong>Confira os dados e conclua a transferência</strong>
+                  <p id="pix-step-2-text">Verifique o nome do recebedor e o valor total do pedido antes de confirmar no banco.</p>
                 </div>
               </li>
               <li>
                 <span class="pix-step-num">3</span>
                 <div>
-                  <strong>Envie o comprovante pelo WhatsApp</strong>
-                  <p>Envie o comprovante com o código do pedido para conferirmos o recebimento e iniciarmos a separação da sua paleta.</p>
+                  <strong>Receba a confirmação e o código de rastreio</strong>
+                  <p>Após a conferência do recebimento, enviamos a confirmação e o código de rastreio pelo seu WhatsApp e e-mail.</p>
                 </div>
               </li>
             </ol>
           </div>
 
+          <!-- Aviso honesto sem confirmação automática falsa -->
           <div class="pix-honest-notice" role="note">
-            <strong>Confirmação manual do pagamento:</strong> este site não faz confirmação automática de pagamentos. Seu pedido permanece como <em>aguardando pagamento</em> até a conferência do valor recebido.
+            <strong>Status do pagamento:</strong> este site não realiza validação bancária automática. Seu pedido permanece como <em>aguardando confirmação do pagamento</em> até a conferência do recebimento na conta.
           </div>
 
           <div class="pix-actions">
             <button type="button" class="btn btn-whatsapp btn-lg btn-block" id="pix-send-receipt-btn">
-              Enviar comprovante pelo WhatsApp
+              Enviar comprovante / Acompanhar no WhatsApp
             </button>
             <a href="index.html" class="btn btn-secondary btn-block">
               Voltar para a loja
@@ -121,47 +142,67 @@
           </div>
         </section>
 
-        <!-- Resumo lateral -->
-        <aside class="pix-summary-card" id="pix-summary-aside" aria-label="Resumo do pedido" hidden>
-          <h2>Resumo do pedido</h2>
-          <div class="pix-summary-items" id="pix-summary-items"></div>
+        <!-- Coluna Lateral: Resumo + Pós-venda (Rastreio, Avaliação e Cupom de Recompra) -->
+        <div class="pix-side-col">
+          <aside class="pix-summary-card" id="pix-summary-aside" aria-label="Resumo do pedido" hidden>
+            <h2>Resumo do pedido</h2>
+            <div class="pix-summary-items" id="pix-summary-items"></div>
 
-          <div class="summary-totals">
-            <div class="summary-row">
-              <span>Peso total</span>
-              <strong id="pix-summary-weight">0 g</strong>
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Peso total</span>
+                <strong id="pix-summary-weight">0 g</strong>
+              </div>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="pix-summary-subtotal">R$ 0,00</strong>
+              </div>
+              <div class="summary-row discount-row" id="pix-summary-coupon-row" hidden>
+                <span id="pix-summary-coupon-label">Cupom</span>
+                <strong id="pix-summary-coupon">- R$ 0,00</strong>
+              </div>
+              <div class="summary-row">
+                <span>Entrega <small id="pix-summary-shipping-method"></small></span>
+                <strong id="pix-summary-shipping">R$ 0,00</strong>
+              </div>
+              <div class="summary-row discount-row" id="pix-summary-pix-disc-row" hidden>
+                <span>Desconto Pix (5%)</span>
+                <strong id="pix-summary-pix-disc">- R$ 0,00</strong>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row total-row">
+                <span>Total no Pix</span>
+                <strong id="pix-summary-total">R$ 0,00</strong>
+              </div>
             </div>
-            <div class="summary-row">
-              <span>Subtotal</span>
-              <strong id="pix-summary-subtotal">R$ 0,00</strong>
-            </div>
-            <div class="summary-row discount-row" id="pix-summary-discount-row" hidden>
-              <span>Desconto Pix (5%)</span>
-              <strong id="pix-summary-discount">- R$ 0,00</strong>
-            </div>
-            <div class="summary-row">
-              <span>Entrega <small id="pix-summary-shipping-method"></small></span>
-              <strong id="pix-summary-shipping">R$ 0,00</strong>
-            </div>
-            <div class="summary-divider"></div>
-            <div class="summary-row total-row">
-              <span>Total via Pix</span>
-              <strong id="pix-summary-total">R$ 0,00</strong>
-            </div>
-          </div>
 
-          <div class="pix-customer-box" id="pix-customer-box"></div>
-        </aside>
+            <div class="pix-customer-box" id="pix-customer-box"></div>
+          </aside>
+
+          <!-- Pós-venda: Rastreio + Avaliação com Foto + Cupom de Recompra -->
+          <aside class="postsale-card" aria-label="Pós-venda e benefícios">
+            <h3>Acompanhamento & Pós-venda</h3>
+            <ul class="postsale-list">
+              <li><strong>Rastreio garantido:</strong> enviamos o código dos Correios por WhatsApp e e-mail assim que postado.</li>
+              <li><strong>Mostre sua impressão:</strong> quando sua paleta chegar, mande uma foto da peça impressa para aparecer no nosso Instagram.</li>
+            </ul>
+            <div class="repurchase-coupon-box">
+              <div>
+                <span class="pix-meta-label">Cupom para sua próxima compra</span>
+                <strong class="repurchase-code" id="postsale-coupon-code">PALETA10</strong>
+                <small>10% OFF em pedidos a partir de R$ 50</small>
+              </div>
+              <button type="button" class="btn btn-secondary btn-xs" id="copy-repurchase-coupon-btn">Copiar</button>
+            </div>
+          </aside>
+        </div>
       </div>
 
+      <!-- Acesso direto sem pedido -->
       <section class="pix-empty-card" id="pix-empty-state" hidden>
         <h1>Nenhum pedido pendente encontrado</h1>
-        <p>
-          Para realizar um pagamento via Pix, escolha seus filamentos na loja e conclua o checkout selecionando a opção Pix.
-        </p>
-        <a href="index.html" class="btn btn-primary btn-lg">
-          Ir para a loja
-        </a>
+        <p>Monte sua paleta de filamentos na loja e finalize o checkout para gerar seu QR Code Pix com 5% OFF.</p>
+        <a href="index.html" class="btn btn-primary btn-lg">Ir para a loja</a>
       </section>
     </div>
   </main>
@@ -178,6 +219,8 @@
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="js/config.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/qrcode-pix.js" defer></script>
   <script src="js/pix.js" defer></script>
 </body>
 </html>
