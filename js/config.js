@@ -23,7 +23,7 @@ window.StoreConfig = {
   // 2. PAGAMENTO (PIX CONFIGURÁVEL)
   payment: {
     // Substitua abaixo pela sua chave PIX real (CPF, e-mail, telefone ou chave aleatória)
-    pixKey: "INSIRA_SUA_CHAVE_PIX_AQUI",
+    pixKey: "05599460584",
     pixKeyType: "Chave PIX",
     pixRecipient: "João Pedro Almeida",
     pixNote: "Copie a chave PIX para efetuar o pagamento ou teste o fluxo demonstrativo abaixo."
