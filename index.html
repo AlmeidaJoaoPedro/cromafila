@@ -3,29 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Filamentos 3D fracionados sob medida. Você escolhe as cores, escolhe as quantidades e nós montamos sua paleta." />
-  <title>CromaFila 3D — Filamentos 3D Fracionados Sob Medida</title>
+  <title>CromaFila 3D — Filamentos PLA 1.75 mm Fracionados a partir de R$ 10</title>
+  <meta name="description" content="Compre filamento PLA 1.75 mm fracionado a partir de 50 g (R$ 10). Monte sua paleta personalizada ou leve kits prontos selados a vácuo com sílica. Envio em até 24h úteis." />
+
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://almeidajoaopedro.github.io/cromafila/" />
+  <meta property="og:title" content="CromaFila 3D — Filamentos 3D Fracionados a partir de R$ 10" />
+  <meta property="og:description" content="Você escolhe as cores e as quantidades a partir de 50 g. Selado a vácuo com sílica e 5% OFF no Pix." />
+  <meta property="og:image" content="https://almeidajoaopedro.github.io/cromafila/assets/images/og-cromafila.png" />
+  <meta property="og:image:secure_url" content="https://almeidajoaopedro.github.io/cromafila/assets/images/og-cromafila.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CromaFila 3D — Filamentos 3D Fracionados a partir de R$ 10" />
+  <meta name="twitter:description" content="Você escolhe as cores e as quantidades a partir de 50 g. Selado a vácuo com sílica e 5% OFF no Pix." />
+  <meta name="twitter:image" content="https://almeidajoaopedro.github.io/cromafila/assets/images/og-cromafila.png" />
+
+  <!-- Dados Estruturados (Schema.org Store + Product + AggregateOffer) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Store",
+        "name": "CromaFila 3D",
+        "description": "Loja especializada em filamentos PLA 1.75 mm fracionados sob medida a partir de 50 g.",
+        "url": "https://almeidajoaopedro.github.io/cromafila/",
+        "image": "https://almeidajoaopedro.github.io/cromafila/assets/images/og-cromafila.png",
+        "telephone": "+55-71-99290-5495",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Salvador",
+          "addressRegion": "BA",
+          "addressCountry": "BR"
+        },
+        "priceRange": "R$ 10 - R$ 139"
+      },
+      {
+        "@type": "Product",
+        "name": "Filamento PLA 1.75 mm Fracionado CromaFila 3D",
+        "description": "Filamento PLA 1.75 mm (±0.02 mm) fracionado de 50 g a 1 kg, rebobinado sem nós e selado a vácuo com sílica gel.",
+        "brand": {
+          "@type": "Brand",
+          "name": "CromaFila 3D"
+        },
+        "image": "https://almeidajoaopedro.github.io/cromafila/assets/images/og-cromafila.png",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "BRL",
+          "lowPrice": "10.00",
+          "highPrice": "139.00",
+          "offerCount": "16",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- =====================================================================
-       HEADER FIXO E RESPONSIVO
+       FAIXA SUPERIOR DE ENVIO E PIX
+       ===================================================================== -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span id="top-dispatch-text">Envio em até 24h úteis para Salvador e região</span>
+      <span class="ann-sep" aria-hidden="true">•</span>
+      <span><strong>5% OFF no Pix</strong></span>
+      <span class="ann-sep hide-sm" aria-hidden="true">•</span>
+      <span class="hide-sm" id="top-free-ship-text">Frete grátis acima de R$ 199</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER FIXO COM ÂNCORAS DISTINTAS
        ===================================================================== -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" aria-label="Ir para o início">
-        <img src="assets/icons/logo-mark.svg" alt="Logotipo" class="brand-mark" id="header-logo-img" />
+      <a href="#inicio" class="brand-logo" aria-label="CromaFila 3D — Ir para o início">
+        <img src="assets/icons/logo-mark.svg" alt="Logotipo CromaFila 3D" class="brand-mark" id="header-logo-img" />
         <span class="brand-wordmark">
           <span data-brand-name>CromaFila</span><span class="brand-accent" data-brand-accent>3D</span>
         </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="#inicio" class="nav-link active" data-nav="inicio">Início</a>
-        <a href="#experimente" class="nav-link" data-nav="experimente">Experimente as Cores</a>
-        <a href="#monte-seu-kit" class="nav-link" data-nav="monte-seu-kit">Monte seu Kit</a>
-        <a href="#filamentos-1kg" class="nav-link" data-nav="filamentos-1kg">Filamentos de 1 kg</a>
+        <a href="#monte-seu-kit" class="nav-link active" data-switch-mode="monte-seu-kit">Monte Livre</a>
+        <a href="#kits-prontos" class="nav-link" data-switch-mode="kits-prontos">Kits com Desconto</a>
+        <a href="#filamentos-1kg" class="nav-link" data-switch-mode="filamentos-1kg">Rolos 1 kg</a>
+        <a href="#como-chega" class="nav-link">Como Chega</a>
+        <a href="#faq" class="nav-link">Dúvidas</a>
       </nav>
 
       <div class="header-actions">
@@ -39,7 +113,7 @@
           <span class="cart-badge" id="header-cart-badge">0</span>
         </button>
 
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-nav">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -47,332 +121,408 @@
       </div>
     </div>
 
-    <!-- Menu Mobile Adaptado -->
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile" hidden>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#inicio" class="mobile-nav-link" data-nav="inicio">Início</a>
-        <a href="#experimente" class="mobile-nav-link" data-nav="experimente">Experimente as Cores</a>
-        <a href="#monte-seu-kit" class="mobile-nav-link" data-nav="monte-seu-kit">Monte seu Kit</a>
-        <a href="#filamentos-1kg" class="mobile-nav-link" data-nav="filamentos-1kg">Filamentos de 1 kg</a>
+        <a href="#monte-seu-kit" class="mobile-nav-link" data-switch-mode="monte-seu-kit">Monte Livre (a partir de 50 g)</a>
+        <a href="#kits-prontos" class="mobile-nav-link" data-switch-mode="kits-prontos">Kits com Desconto</a>
+        <a href="#filamentos-1kg" class="mobile-nav-link" data-switch-mode="filamentos-1kg">Rolos de 1 kg</a>
+        <a href="#como-chega" class="mobile-nav-link" data-close-mobile>Como Chega & Especificações</a>
+        <a href="#quem-somos" class="mobile-nav-link" data-close-mobile>Quem Somos</a>
+        <a href="#faq" class="mobile-nav-link" data-close-mobile>Perguntas Frequentes</a>
       </div>
     </nav>
   </header>
 
   <main>
     <!-- ===================================================================
-         HERO SECTION
+         HERO COM PREÇO DE ENTRADA, CONTA CLARA E PRAZO
          =================================================================== -->
     <section class="hero-section" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="concept-pill">
-            <span class="concept-dots" aria-hidden="true">
-              <i style="background:#2563EB"></i>
-              <i style="background:#EC4899"></i>
-              <i style="background:#F59E0B"></i>
-              <i style="background:#10B981"></i>
-            </span>
-            <span data-brand-tagline>Você escolhe as cores. Você escolhe as quantidades. Nós montamos sua paleta.</span>
-          </div>
-
-          <h1 class="hero-title">
-            Suas ideias merecem <span class="text-gradient">todas as cores.</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            Escolha seus filamentos, personalize as quantidades e monte a combinação perfeita para seus projetos 3D — sem precisar comprar um carretel inteiro de 1 kg para cada cor.
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#experimente" class="btn btn-secondary btn-lg">
-              Experimente as Cores
-            </a>
-            <a href="#monte-seu-kit" class="btn btn-primary btn-lg">
-              Monte seu Kit
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-
-          <div class="hero-highlights">
-            <div class="highlight-item">
-              <strong>A partir de 50 g</strong>
-              <span>Compre só o que vai usar</span>
-            </div>
-            <div class="highlight-divider" aria-hidden="true"></div>
-            <div class="highlight-item">
-              <strong>16 cores PLA 1.75 mm</strong>
-              <span>Tolerância ±0.02 mm</span>
-            </div>
-            <div class="highlight-divider" aria-hidden="true"></div>
-            <div class="highlight-item">
-              <strong>Preço progressivo</strong>
-              <span>Menos R$/g em maiores pesos</span>
-            </div>
-          </div>
+      <div class="container hero-compact">
+        <div class="concept-pill">
+          <span class="concept-dots" aria-hidden="true">
+            <i style="background:#2563EB"></i>
+            <i style="background:#EC4899"></i>
+            <i style="background:#F59E0B"></i>
+            <i style="background:#10B981"></i>
+          </span>
+          <span>PLA 1.75 mm fracionado • <strong>A partir de R$ 10,00 (50 g)</strong></span>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-illustration-wrap">
-            <img src="assets/images/hero-filaments.svg" alt="Ilustração de extrusora 3D imprimindo peça multicolorida com bobinas fracionadas de filamento PLA" class="hero-img" />
-          </div>
+        <h1 class="hero-title">
+          Suas ideias merecem <span class="text-gradient">todas as cores.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Teste <strong>5 cores por R$ 45</strong> em vez de gastar <strong>R$ 550</strong> em 5 rolos de 1 kg que ficam encalhados pegando umidade.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#monte-seu-kit" class="btn btn-primary btn-lg" data-switch-mode="monte-seu-kit">
+            Monte Livre (desde R$ 10)
+          </a>
+          <a href="#kits-prontos" class="btn btn-secondary btn-lg" data-switch-mode="kits-prontos">
+            Ver Kits com Desconto
+          </a>
+        </div>
+
+        <div class="hero-trust-row" aria-label="Diferenciais de compra">
+          <div class="trust-chip">✓ Selado a vácuo com sílica</div>
+          <div class="trust-chip">✓ Sem nós na bobina</div>
+          <div class="trust-chip">✓ 5% OFF no Pix</div>
+          <div class="trust-chip">✓ Compatível Bambu / Creality / AMS</div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         COMO FUNCIONA (3 ETAPAS)
+         ÁREA DA LOJA — 2 CAMINHOS NÍTIDOS + ROLOS 1 KG
          =================================================================== -->
-    <section class="section how-section" id="como-funciona">
+    <section class="store-section" id="loja">
       <div class="container">
-        <div class="section-header center">
-          <span class="eyebrow">Simples, transparente e sob medida</span>
-          <h2 class="section-title">Como funciona</h2>
-          <p class="section-subtitle">
-            Em três passos rápidos você substitui carretéis parados por uma paleta inteligente pronta para imprimir.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-number">01</div>
-            <img src="assets/images/how-step-1.svg" alt="Etapa 1: Escolha suas cores" class="step-illustration" />
-            <h3>Escolha suas cores</h3>
-            <p>Explore nosso catálogo de PLA com cores neutras, vibrantes, terrosas e metálicas — com visualização clara e estoque em tempo real.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">02</div>
-            <img src="assets/images/how-step-2.svg" alt="Etapa 2: Defina a quantidade de cada filamento" class="step-illustration" />
-            <h3>Defina a quantidade de cada filamento</h3>
-            <p>Combine livremente 50 g, 100 g, 250 g, 500 g ou 1 kg para cada cor. Quanto maior o peso da cor, menor o valor por grama.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">03</div>
-            <img src="assets/images/how-step-3.svg" alt="Etapa 3: Receba sua paleta em casa" class="step-illustration" />
-            <h3>Receba sua paleta em casa</h3>
-            <p>Separamos, embalamos a vácuo com sílica e enviamos sua combinação personalizada identificada por cor e material.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         FUNCIONALIDADE 1 — EXPERIMENTE AS CORES
-         =================================================================== -->
-    <section class="section experiment-section" id="experimente">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Modalidade 1 • Kits com desconto</span>
-            <h2 class="section-title">Experimente as Cores</h2>
-            <p class="section-subtitle">
-              Escolha um dos nossos kits fechados por peso e selecione livremente as cores do catálogo que deseja testar.
-            </p>
-          </div>
-        </div>
-
-        <!-- Cards dos Kits (Mini, Experimente, Multicolor) -->
-        <div class="preset-kits-grid" id="preset-kits-grid" role="radiogroup" aria-label="Escolha um kit Experimente as Cores">
-          <!-- Renderizado via JS -->
-        </div>
-
-        <!-- Personalizador de Cores do Kit Selecionado -->
-        <div class="kit-customizer-panel" id="kit-customizer-panel">
-          <div class="kit-customizer-top">
-            <div>
-              <div class="kit-active-badge" id="exp-active-badge">Kit selecionado</div>
-              <h3 class="kit-customizer-title" id="exp-active-title">Personalize as cores do seu Kit</h3>
-              <p class="kit-customizer-desc" id="exp-active-desc">
-                Clique nas cores abaixo para preencher sua paleta. Você não precisa seguir combinações prontas.
-              </p>
-            </div>
-            <div class="kit-quick-actions">
-              <button type="button" class="btn btn-ghost btn-sm" id="exp-suggest-btn">
-                Sugerir combinação
-              </button>
-              <button type="button" class="btn btn-ghost btn-sm" id="exp-clear-btn">
-                Limpar cores
-              </button>
-            </div>
-          </div>
-
-          <!-- Slots selecionados -->
-          <div class="kit-slots-bar">
-            <div class="kit-slots-header">
-              <span class="slots-counter" id="exp-slots-counter">0 de 5 cores selecionadas</span>
-              <span class="slots-weight" id="exp-slots-weight">Peso total do kit: 500 g</span>
-            </div>
-            <div class="kit-slots-list" id="exp-slots-list">
-              <!-- Renderizado via JS -->
-            </div>
-          </div>
-
-          <!-- Grid compartilhado de cores disponíveis -->
-          <div class="exp-color-grid" id="exp-color-grid">
-            <!-- Renderizado via JS -->
-          </div>
-
-          <!-- Barra de resumo e ação do kit -->
-          <div class="kit-customizer-footer">
-            <div class="kit-footer-metrics">
-              <div class="metric-box">
-                <span class="metric-label">Peso total</span>
-                <strong id="exp-footer-weight">500 g</strong>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Compra avulsa</span>
-                <span class="price-strike" id="exp-footer-individual">R$ 80,00</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Preço do kit</span>
-                <strong class="price-highlight" id="exp-footer-price">R$ 72,00</strong>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Sua economia</span>
-                <span class="savings-pill" id="exp-footer-savings">Economize R$ 8,00 (10%)</span>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-primary btn-lg" id="exp-add-cart-btn">
-              Adicionar Kit ao Carrinho
+        <div class="mode-tabs-wrap">
+          <div class="mode-tabs" role="tablist" aria-label="Escolha como comprar">
+            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode-tab="monte-seu-kit">
+              Monte Livre <small>a partir de 50 g</small>
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode-tab="kits-prontos">
+              Kits com Desconto <small>5 ou 10 cores</small>
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode-tab="filamentos-1kg">
+              Rolos 1 kg <small>R$ 110/un</small>
             </button>
           </div>
         </div>
+
+        <!-- ===============================================================
+             CAMINHO 1: MONTE LIVRE (#monte-seu-kit)
+             =============================================================== -->
+        <div class="mode-panel" id="monte-seu-kit" data-mode-panel="monte-seu-kit">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">Monte Livre — escolha cor e peso exato</h2>
+              <p class="panel-sub">Sem mínimo de cores. Toque na bobina para prévia do tom em objeto 3D.</p>
+            </div>
+            <div class="pricing-inline-strip" id="pricing-strip" aria-label="Tabela de preços progressivos por cor"></div>
+          </div>
+
+          <!-- Justificativa clara de valor do fracionado -->
+          <div class="value-callout">
+            <div class="value-callout-item">
+              <strong>Por que comprar fracionado?</strong>
+              <span>Para testar 10 cores em rolos fechados você gastaria <s>R$ 1.100</s>. Com filamento fracionado, você monta sua paleta sob medida pagando só pelo que realmente vai imprimir — sem sobras encalhadas.</span>
+            </div>
+          </div>
+
+          <div class="builder-toolbar">
+            <div class="filter-pills" id="builder-category-filters" role="group" aria-label="Filtrar cores por categoria">
+              <button type="button" class="filter-pill active" data-category="all">Todas</button>
+              <button type="button" class="filter-pill" data-category="neutros">Neutros</button>
+              <button type="button" class="filter-pill" data-category="vibrantes">Vibrantes</button>
+              <button type="button" class="filter-pill" data-category="terrosos">Terrosos</button>
+              <button type="button" class="filter-pill" data-category="especiais">Silk</button>
+            </div>
+
+            <div class="search-box">
+              <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="builder-search-input" placeholder="Buscar cor..." aria-label="Buscar cor" />
+            </div>
+          </div>
+
+          <div class="builder-layout">
+            <div class="builder-catalog-col">
+              <div class="builder-color-grid" id="builder-color-grid"></div>
+              <div class="empty-filter-state" id="builder-empty-filter" hidden>
+                <p>Nenhuma cor encontrada para essa busca.</p>
+                <button type="button" class="btn btn-secondary btn-sm" id="builder-reset-filter-btn">Mostrar todas</button>
+              </div>
+            </div>
+
+            <!-- Resumo Dinâmico -->
+            <aside class="builder-summary-col" id="builder-summary-panel" aria-label="Resumo da paleta">
+              <div class="summary-card">
+                <div class="summary-card-header">
+                  <div>
+                    <h3>Sua Paleta</h3>
+                    <p class="summary-meta" id="summary-meta-text">Escolha cores e pesos ao lado</p>
+                  </div>
+                  <button type="button" class="icon-btn summary-close-mobile" id="close-mobile-summary-btn" aria-label="Fechar resumo">✕</button>
+                </div>
+
+                <div class="bonus-progress-box" id="summary-bonus-box"></div>
+                <div class="summary-items-list" id="summary-items-list"></div>
+
+                <div class="summary-totals">
+                  <div class="summary-row">
+                    <span>Cores</span>
+                    <strong id="summary-color-count">0</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Peso total</span>
+                    <strong id="summary-total-weight">0 g</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="summary-raw-subtotal">R$ 0,00</strong>
+                  </div>
+                  <div class="summary-row discount-row" id="summary-bonus-row" hidden>
+                    <span id="summary-bonus-label">Desconto</span>
+                    <strong id="summary-bonus-value">- R$ 0,00</strong>
+                  </div>
+                  <div class="summary-row savings-note-row" id="summary-progressive-row" hidden>
+                    <span>Economia progressiva</span>
+                    <span class="text-success" id="summary-progressive-value">R$ 0,00</span>
+                  </div>
+                  <div class="summary-divider"></div>
+                  <div class="summary-row total-row">
+                    <div>
+                      <span>Total</span>
+                      <small class="avg-per-gram" id="summary-pix-hint"></small>
+                    </div>
+                    <strong class="summary-grand-total" id="summary-grand-total">R$ 0,00</strong>
+                  </div>
+                </div>
+
+                <div class="summary-actions">
+                  <button type="button" class="btn btn-primary btn-block" id="builder-add-cart-btn" disabled>
+                    Adicionar ao Carrinho
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-block btn-sm" id="builder-clear-btn" disabled>
+                    Limpar seleção
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             CAMINHO 2: KITS COM DESCONTO — PRONTOS (1 CLIQUE) + PERSONALIZÁVEIS
+             =============================================================== -->
+        <div class="mode-panel" id="kits-prontos" data-mode-panel="kits-prontos" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">Kits Prontos em 1 clique</h2>
+              <p class="panel-sub">Combinações testadas prontas para adicionar — sem perder tempo escolhendo.</p>
+            </div>
+          </div>
+
+          <!-- Kits Prontos (1 clique) -->
+          <div class="ready-kits-grid" id="ready-kits-grid"></div>
+
+          <!-- Divisor para Kits Personalizáveis -->
+          <div class="sub-block-divider">
+            <div>
+              <h3 class="sub-block-title">Ou personalize as cores do seu kit com desconto</h3>
+              <p class="panel-sub">Escolha o tamanho do kit (exige 5 ou 10 cores) e selecione livremente quais cores entram.</p>
+            </div>
+          </div>
+
+          <div class="preset-kits-grid" id="preset-kits-grid" role="radiogroup" aria-label="Escolha o tamanho do kit personalizável"></div>
+
+          <div class="kit-customizer-panel">
+            <div class="kit-customizer-top">
+              <div>
+                <h3 class="kit-customizer-title" id="exp-active-title">Escolha as cores do kit</h3>
+                <p class="kit-customizer-desc" id="exp-slots-counter">0 de 5 cores selecionadas</p>
+              </div>
+              <div class="kit-quick-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="exp-suggest-btn">Sugerir cores</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="exp-clear-btn">Limpar</button>
+              </div>
+            </div>
+
+            <div class="kit-slots-list" id="exp-slots-list"></div>
+            <div class="exp-color-grid" id="exp-color-grid"></div>
+
+            <div class="kit-customizer-footer">
+              <div class="kit-footer-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Peso</span>
+                  <strong id="exp-footer-weight">500 g</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Avulso</span>
+                  <span class="price-strike" id="exp-footer-individual">R$ 80,00</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Kit</span>
+                  <strong class="price-highlight" id="exp-footer-price">R$ 72,00</strong>
+                </div>
+                <span class="savings-pill" id="exp-footer-savings">Economize R$ 8,00</span>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg" id="exp-add-cart-btn">
+                Adicionar Kit ao Carrinho
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             CAMINHO 3: ROLOS DE 1 KG (#filamentos-1kg)
+             =============================================================== -->
+        <div class="mode-panel" id="filamentos-1kg" data-mode-panel="filamentos-1kg" hidden>
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">Rolos de 1 kg</h2>
+              <p class="panel-sub">Carretel lacrado de 1.000 g para peças grandes e produção contínua.</p>
+            </div>
+            <div class="spools-price-pill" id="spools-price-pill">
+              PLA 1 kg • <strong>R$ 110,00</strong>
+            </div>
+          </div>
+
+          <div class="spools-grid" id="spools-grid"></div>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         FUNCIONALIDADE 2 — MONTE SEU KIT (CORE FEATURE)
+         COMO CHEGA EMBALADO + FICHA TÉCNICA (QUEBRA A MAIOR OBJEÇÃO)
          =================================================================== -->
-    <section class="section builder-section" id="monte-seu-kit">
+    <section class="info-section" id="como-chega">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Modalidade 2 • Personalização total</span>
-            <h2 class="section-title">Monte seu Kit</h2>
-            <p class="section-subtitle">
-              Combine exatamente as cores e gramagens que seu projeto exige. O preço progressivo é aplicado automaticamente por cor.
-            </p>
-          </div>
+        <div class="info-header">
+          <span class="eyebrow">Qualidade e padrão técnico</span>
+          <h2>Como o seu filamento fracionado chega</h2>
+          <p>Sabemos que umidade e fio embolado estragam qualquer impressão. Por isso padronizamos cada envio.</p>
         </div>
 
-        <!-- Tabela visual de precificação progressiva -->
-        <div class="pricing-strip" id="pricing-strip" aria-label="Tabela de preços progressivos para PLA">
-          <!-- Renderizado via JS a partir do config.js -->
+        <div class="packaging-grid">
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">◎</div>
+            <h3>Rebobinado sem nós</h3>
+            <p>Cada cor é rebobinada de forma tensionada e organizada com ponta travada, pronta para puxar sem emaranhar durante a impressão.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">◈</div>
+            <h3>Seco e selado a vácuo</h3>
+            <p>Todas as frações vão em embalagem hermética selada com sachê de sílica gel individual para manter o PLA seco até o dia do uso.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">▤</div>
+            <h3>Etiqueta técnica por cor</h3>
+            <p>Cada pacote chega identificado com cor, peso exato (50 g a 500 g), material e temperaturas recomendadas de bico e mesa.</p>
+          </article>
         </div>
 
-        <!-- Filtros e Busca do Catálogo -->
-        <div class="builder-toolbar">
-          <div class="filter-pills" id="builder-category-filters" role="group" aria-label="Filtrar cores por categoria">
-            <button type="button" class="filter-pill active" data-category="all">Todas</button>
-            <button type="button" class="filter-pill" data-category="neutros">Neutros</button>
-            <button type="button" class="filter-pill" data-category="vibrantes">Vibrantes</button>
-            <button type="button" class="filter-pill" data-category="terrosos">Terrosos</button>
-            <button type="button" class="filter-pill" data-category="especiais">Metálicos / Silk</button>
+        <!-- Especificações técnicas -->
+        <div class="tech-specs-bar" aria-label="Especificações técnicas do PLA">
+          <div class="spec-item">
+            <span>Material</span>
+            <strong>PLA Premium 1.75 mm</strong>
           </div>
-
-          <div class="search-box">
-            <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="builder-search-input" placeholder="Buscar cor (ex: Preto, Azul, Prata...)" aria-label="Buscar cor no catálogo" />
+          <div class="spec-item">
+            <span>Tolerância</span>
+            <strong>±0.02 mm</strong>
           </div>
-        </div>
-
-        <!-- Layout Principal: Catálogo + Resumo Lateral Fixo -->
-        <div class="builder-layout">
-          <div class="builder-catalog-col">
-            <div class="builder-color-grid" id="builder-color-grid">
-              <!-- Cards de filamentos renderizados via JS -->
-            </div>
-            <div class="empty-filter-state" id="builder-empty-filter" hidden>
-              <p>Nenhuma cor encontrada para esse filtro.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="builder-reset-filter-btn">Mostrar todas as cores</button>
-            </div>
+          <div class="spec-item">
+            <span>Temp. Bico / Mesa</span>
+            <strong>195–215 °C • 50–60 °C</strong>
           </div>
-
-          <!-- Painel de Resumo Dinâmico (Sticky no Desktop / Sheet no Mobile) -->
-          <aside class="builder-summary-col" id="builder-summary-panel" aria-label="Resumo da sua paleta personalizada">
-            <div class="summary-card">
-              <div class="summary-card-header">
-                <div>
-                  <h3>Sua Paleta Personalizada</h3>
-                  <p class="summary-meta" id="summary-meta-text">Nenhuma cor selecionada</p>
-                </div>
-                <button type="button" class="icon-btn summary-close-mobile" id="close-mobile-summary-btn" aria-label="Fechar resumo">
-                  ✕
-                </button>
-              </div>
-
-              <!-- Barra de progresso do bônus de paleta -->
-              <div class="bonus-progress-box" id="summary-bonus-box">
-                <!-- Renderizado via JS -->
-              </div>
-
-              <!-- Lista de cores selecionadas -->
-              <div class="summary-items-list" id="summary-items-list">
-                <!-- Renderizado via JS -->
-              </div>
-
-              <!-- Totais dinâmicos -->
-              <div class="summary-totals">
-                <div class="summary-row">
-                  <span>Cores selecionadas</span>
-                  <strong id="summary-color-count">0</strong>
-                </div>
-                <div class="summary-row">
-                  <span>Peso total</span>
-                  <strong id="summary-total-weight">0 g</strong>
-                </div>
-                <div class="summary-row">
-                  <span>Subtotal dos filamentos</span>
-                  <strong id="summary-raw-subtotal">R$ 0,00</strong>
-                </div>
-                <div class="summary-row discount-row" id="summary-bonus-row" hidden>
-                  <span id="summary-bonus-label">Desconto Paleta</span>
-                  <strong id="summary-bonus-value">- R$ 0,00</strong>
-                </div>
-                <div class="summary-row savings-note-row" id="summary-progressive-row" hidden>
-                  <span>Economia na tabela progressiva</span>
-                  <span class="text-success" id="summary-progressive-value">R$ 0,00</span>
-                </div>
-                <div class="summary-divider"></div>
-                <div class="summary-row total-row">
-                  <div>
-                    <span>Total estimado</span>
-                    <small class="avg-per-gram" id="summary-avg-gram"></small>
-                  </div>
-                  <strong class="summary-grand-total" id="summary-grand-total">R$ 0,00</strong>
-                </div>
-              </div>
-
-              <div class="summary-actions">
-                <button type="button" class="btn btn-primary btn-block" id="builder-add-cart-btn" disabled>
-                  Adicionar Paleta ao Carrinho
-                </button>
-                <button type="button" class="btn btn-ghost btn-block btn-sm" id="builder-clear-btn" disabled>
-                  Limpar seleção
-                </button>
-              </div>
-            </div>
-          </aside>
+          <div class="spec-item">
+            <span>Rendimento 50 g</span>
+            <strong>~16,5 metros</strong>
+          </div>
+          <div class="spec-item">
+            <span>Compatibilidade</span>
+            <strong>Bambu Lab (AMS), Creality, Elegoo, Anycubic e FDM 1.75 mm</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Barra Compacta Mobile para o Resumo do Monte seu Kit -->
+    <!-- ===================================================================
+         QUEM SOMOS & GARANTIA
+         =================================================================== -->
+    <section class="about-section" id="quem-somos">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">Sobre a CromaFila 3D</span>
+          <h2>Feita em Salvador por quem imprime 3D todo dia</h2>
+          <p>
+            A CromaFila nasceu de um problema real de bancada: precisar de apenas 30 g de amarelo ou rosa para um detalhe e ter que comprar um carretel inteiro de 1 kg que acaba parado na prateleira pegando umidade.
+          </p>
+          <p>
+            Separamos filamentos PLA selecionados com pesagem conferida, embalagem individual com sílica e atendimento humano direto pelo WhatsApp para tirar dúvidas sobre cores, temperaturas e perfis de impressão.
+          </p>
+        </div>
+
+        <div class="guarantee-card">
+          <h3>Compra segura e transparente</h3>
+          <ul class="guarantee-list">
+            <li><strong>Troca e devolução garantidas:</strong> até 7 dias após o recebimento conforme o Código de Defesa do Consumidor (CDC).</li>
+            <li><strong>Pagamento seguro:</strong> Pix direto com 5% de desconto ou link seguro de cartão (Mercado Pago) sem digitar dados de cartão no site.</li>
+            <li><strong>Envio rápido com rastreio:</strong> postagem em até 24h úteis a partir de Salvador - BA para todo o Brasil.</li>
+            <li><strong>Suporte direto:</strong> atendimento pelo WhatsApp <strong id="about-wa-display">(71) 99290-5495</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ — PERGUNTAS FREQUENTES
+         =================================================================== -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-wrap">
+        <div class="info-header">
+          <span class="eyebrow">Tire suas dúvidas</span>
+          <h2>Perguntas frequentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Qual é a quantidade mínima por cor e quanto rende 50 g?</summary>
+            <p>A quantidade mínima é de <strong>50 g (R$ 10,00)</strong>, sem quantidade mínima de cores no modo Monte Livre. Em PLA 1.75 mm, 50 g correspondem a cerca de <strong>16,5 metros de filamento</strong> — suficiente para vários chaveiros, detalhes multicoloridos, peças pequenas ou testes de acabamento antes de comprar 1 kg.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como o filamento fracionado chega? Vem enrolado sem nós e protegido da umidade?</summary>
+            <p>Sim. Cada fração (50 g, 100 g, 250 g ou 500 g) é rebobinada de maneira organizada com a ponta travada para não emaranhar, selada individualmente com sachê de sílica gel e identificada por cor e peso.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Funciona em Bambu Lab, Creality e sistemas multicoloridos (AMS / CFS)?</summary>
+            <p>Sim. O filamento tem diâmetro padrão de 1.75 mm (±0.02 mm), compatível com Bambu Lab A1/P1/X1, Creality Ender/K1, Elegoo, Anycubic e demais impressoras FDM. Para uso no AMS fechado da Bambu Lab, recomendamos transferir ou encaixar a fração em um carretel reutilizável.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>O que é o acabamento Silk (Prata e Dourado)?</summary>
+            <p>O PLA Silk tem aditivos que criam brilho acetinado/metálico logo ao sair do bico, sem precisar lixar ou pintar. Recomendamos imprimir entre 205–215 °C com velocidade moderada na parede externa para destacar o brilho.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Qual o prazo de postagem e como acompanho a entrega?</summary>
+            <p>Pedidos confirmados são preparados e enviados em até <strong>24h úteis</strong> a partir de Salvador - BA. Assim que postamos, enviamos o código de rastreio diretamente no seu WhatsApp e e-mail.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>E se a cor não for o que eu esperava ou houver algum problema?</summary>
+            <p>Você tem até <strong>7 dias corridos</strong> após o recebimento para solicitar troca ou devolução (CDC), desde que a embalagem esteja lacrada e sem sinais de uso. Em caso de defeito, fazemos a reposição sem custo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como armazenar os filamentos depois de abrir?</summary>
+            <p>Guarde as sobras novamente na embalagem zip com o sachê de sílica gel em local seco e longe do sol direto. Isso mantém o PLA pronto para uso por meses sem absorver umidade.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra Compacta Mobile (Monte Livre) -->
     <div class="mobile-summary-bar" id="mobile-summary-bar" hidden>
       <div class="mobile-summary-info" id="open-mobile-summary-btn" role="button" tabindex="0" aria-label="Expandir resumo da paleta">
         <div class="mobile-summary-top">
           <strong id="mobile-bar-count">0 cores</strong>
-          <span class="dot-sep">•</span>
+          <span>•</span>
           <span id="mobile-bar-weight">0 g</span>
-          <span class="expand-chip">Ver resumo ▲</span>
+          <span class="expand-chip">Resumo ▲</span>
         </div>
         <div class="mobile-summary-price" id="mobile-bar-total">R$ 0,00</div>
       </div>
@@ -380,77 +530,133 @@
         Adicionar
       </button>
     </div>
-
-    <!-- ===================================================================
-         FUNCIONALIDADE 3 — FILAMENTOS DE 1 KG
-         =================================================================== -->
-    <section class="section spools-section" id="filamentos-1kg">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Modalidade 3 • Alta produção</span>
-            <h2 class="section-title">Filamentos de 1 kg</h2>
-            <p class="section-subtitle">
-              Precisa de mais volume para peças grandes ou produção contínua? Leve o carretel completo de 1 kg com o melhor preço por grama do catálogo.
-            </p>
-          </div>
-          <div class="spools-price-pill" id="spools-price-pill">
-            PLA 1 kg • <strong>R$ 110,00</strong> <span>(R$ 0,11/g)</span>
-          </div>
-        </div>
-
-        <div class="spools-grid" id="spools-grid">
-          <!-- Renderizado via JS a partir do catálogo compartilhado -->
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- =====================================================================
-       FOOTER
+       FOOTER COMPLETO COM POLÍTICAS E ATENDIMENTO
        ===================================================================== -->
   <footer class="site-footer" id="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#inicio" class="brand-logo">
-          <img src="assets/icons/logo-mark.svg" alt="Logotipo" class="brand-mark" />
-          <span class="brand-wordmark">
-            <span data-brand-name>CromaFila</span><span class="brand-accent" data-brand-accent>3D</span>
-          </span>
-        </a>
-        <p class="footer-tagline" data-brand-tagline>
-          Você escolhe as cores. Você escolhe as quantidades. Nós montamos sua paleta.
-        </p>
-        <p class="prototype-note">
-          <strong>Protótipo Front-End Demonstrativo:</strong> preços, estoque, cotações de frete e pagamentos são simulações para validação comercial.
-        </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="brand-logo">
+            <img src="assets/icons/logo-mark.svg" alt="Logotipo CromaFila 3D" class="brand-mark" />
+            <span class="brand-wordmark">
+              <span data-brand-name>CromaFila</span><span class="brand-accent" data-brand-accent>3D</span>
+            </span>
+          </a>
+          <p class="footer-tagline" data-brand-tagline>
+            Você escolhe as cores. Você escolhe as quantidades. Nós montamos sua paleta.
+          </p>
+          <p class="footer-legal" id="footer-legal-text">CromaFila 3D • Salvador, BA</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#monte-seu-kit" data-switch-mode="monte-seu-kit">Monte Livre (desde 50 g)</a>
+          <a href="#kits-prontos" data-switch-mode="kits-prontos">Kits com Desconto</a>
+          <a href="#filamentos-1kg" data-switch-mode="filamentos-1kg">Rolos de 1 kg</a>
+          <a href="#como-chega">Como Chega & Ficha Técnica</a>
+          <a href="#faq">Perguntas Frequentes</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institucional & Políticas</h4>
+          <a href="#quem-somos">Quem Somos</a>
+          <button type="button" class="footer-link-btn" data-open-policy="trocas">Política de Troca e Devolução (CDC)</button>
+          <button type="button" class="footer-link-btn" data-open-policy="privacidade">Política de Privacidade (LGPD)</button>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atendimento</h4>
+          <a href="https://wa.me/5571992905495" target="_blank" rel="noopener noreferrer" id="footer-wa-link">WhatsApp: (71) 99290-5495</a>
+          <a href="mailto:jpedro.amsilva@gmail.com" id="footer-email-link">jpedro.amsilva@gmail.com</a>
+          <span id="footer-hours-text">Seg a Sáb, 9h às 19h</span>
+          <span id="footer-origin-text">Envio a partir de Salvador - BA</span>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <h4>Navegação</h4>
-        <a href="#inicio">Início</a>
-        <a href="#como-funciona">Como Funciona</a>
-        <a href="#experimente">Experimente as Cores</a>
-        <a href="#monte-seu-kit">Monte seu Kit</a>
-        <a href="#filamentos-1kg">Filamentos de 1 kg</a>
+      <div class="footer-bottom-row">
+        <span>&copy; <span id="footer-year">2026</span> <span data-brand-full>CromaFila 3D</span>. Todos os direitos reservados.</span>
+        <span>Pix com 5% OFF • Envio para todo o Brasil</span>
       </div>
-
-      <div class="footer-links">
-        <h4>Atendimento (Demo)</h4>
-        <span id="footer-whatsapp-text">WhatsApp: (00) 99999-0000 (Fictício)</span>
-        <span id="footer-email-text">contato@cromafila-exemplo.com.br</span>
-        <span id="footer-origin-text">Origem simulada: CEP 01310-100</span>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <span>&copy; <span id="footer-year">2026</span> <span data-brand-full>CromaFila 3D</span>. Protótipo estático HTML5 + CSS3 + Vanilla JS.</span>
-      <span>Pronto para GitHub Pages</span>
     </div>
   </footer>
 
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="https://wa.me/5571992905495?text=Ol%C3%A1%2C%20CromaFila%203D!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20filamentos%20fracionados."
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-fab"
+     id="whatsapp-fab"
+     aria-label="Falar com a CromaFila 3D no WhatsApp"
+     title="Tirar dúvida no WhatsApp">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+    </svg>
+  </a>
+
   <!-- =====================================================================
-       DRAWER DO CARRINHO DE COMPRAS
+       MODAL DE PRÉVIA DO TOM EM OBJETO 3D
+       ===================================================================== -->
+  <div class="modal-backdrop" id="color-preview-modal" role="dialog" aria-modal="true" aria-labelledby="cp-title" hidden>
+    <div class="color-preview-dialog">
+      <div class="cp-header">
+        <div class="cp-title-wrap">
+          <span class="color-dot lg" id="cp-swatch"></span>
+          <div>
+            <h3 id="cp-title">Preto</h3>
+            <p class="cp-subtitle" id="cp-subtitle">PLA • Semi-brilho</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="close-color-preview-btn" aria-label="Fechar prévia">✕</button>
+      </div>
+
+      <div class="cp-stage light" id="cp-stage">
+        <div class="cp-stage-controls">
+          <button type="button" class="stage-bg-btn active" data-stage-bg="light">Claro</button>
+          <button type="button" class="stage-bg-btn" data-stage-bg="dark">Escuro</button>
+        </div>
+        <div class="cp-object-render" id="cp-object-render"></div>
+      </div>
+
+      <div class="cp-shape-tabs" role="group" aria-label="Escolher objeto de referência">
+        <button type="button" class="cp-shape-btn active" data-preview-shape="vase">Vaso Low-Poly</button>
+        <button type="button" class="cp-shape-btn" data-preview-shape="cube">Cubo 3D</button>
+        <button type="button" class="cp-shape-btn" data-preview-shape="sphere">Orgânico</button>
+      </div>
+
+      <div class="cp-meta-row">
+        <span class="cp-hex-chip" id="cp-hex-chip">#1C1D22</span>
+        <span class="cp-stock-label" id="cp-stock-label">Em estoque</span>
+      </div>
+
+      <p class="cp-disclaimer">
+        Simulação de tonalidade sob luz neutra. Pequenas variações podem ocorrer conforme tela e temperatura de impressão.
+      </p>
+
+      <div class="cp-quick-select">
+        <span class="cp-quick-label">Incluir no Monte Livre:</span>
+        <div class="cp-weights-grid" id="cp-weights-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE POLÍTICAS (TROCAS CDC / PRIVACIDADE LGPD)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" hidden>
+    <div class="policy-dialog">
+      <div class="checkout-header">
+        <h2 id="policy-modal-title">Política</h2>
+        <button type="button" class="icon-btn" id="close-policy-btn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="policy-body" id="policy-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DRAWER DO CARRINHO COM FRETE GRÁTIS E CÁLCULO DE CEP
        ===================================================================== -->
   <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
   <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
@@ -462,29 +668,50 @@
       <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Fechar carrinho">✕</button>
     </div>
 
-    <div class="cart-drawer-body" id="cart-items-container">
-      <!-- Itens do carrinho renderizados via JS -->
+    <!-- Barra de Progresso Frete Grátis -->
+    <div class="cart-freeship-bar" id="cart-freeship-bar" hidden>
+      <div class="freeship-text" id="cart-freeship-text"></div>
+      <div class="bonus-bar-track"><div class="bonus-bar-fill" id="cart-freeship-fill" style="width:0%"></div></div>
     </div>
 
+    <div class="cart-drawer-body" id="cart-items-container"></div>
+
     <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <!-- Cálculo de Frete direto no Carrinho -->
+      <div class="cart-shipping-box">
+        <label for="cart-cep-input" class="cart-ship-label">Calcular frete e prazo</label>
+        <div class="cep-input-row">
+          <input type="text" id="cart-cep-input" placeholder="00000-000" maxlength="9" inputmode="numeric" />
+          <button type="button" class="btn btn-secondary btn-sm" id="cart-calc-ship-btn">Calcular</button>
+        </div>
+        <div class="cart-ship-results" id="cart-ship-results" hidden></div>
+      </div>
+
       <div class="cart-totals">
         <div class="summary-row">
-          <span>Peso total dos filamentos</span>
+          <span>Peso total</span>
           <strong id="cart-total-weight">0 g</strong>
         </div>
         <div class="summary-row discount-row" id="cart-discounts-row" hidden>
-          <span>Economia / Descontos</span>
+          <span>Economia</span>
           <strong id="cart-total-discounts">- R$ 0,00</strong>
         </div>
+        <div class="summary-row" id="cart-ship-summary-row" hidden>
+          <span>Frete <small id="cart-ship-summary-name"></small></span>
+          <strong id="cart-ship-summary-val">R$ 0,00</strong>
+        </div>
         <div class="summary-row total-row">
-          <span>Subtotal</span>
+          <div>
+            <span>Total</span>
+            <small class="avg-per-gram" id="cart-pix-preview"></small>
+          </div>
           <strong id="cart-subtotal">R$ 0,00</strong>
         </div>
       </div>
 
       <div class="cart-footer-actions">
         <button type="button" class="btn btn-primary btn-block btn-lg" id="proceed-checkout-btn">
-          Prosseguir para o Checkout
+          Finalizar Compra
         </button>
         <button type="button" class="btn btn-secondary btn-block" id="continue-shopping-btn">
           Continuar comprando
@@ -494,290 +721,198 @@
   </aside>
 
   <!-- =====================================================================
-       MODAL DE CHECKOUT COMPLETO (FRETE SIMULADO + WHATSAPP + PAGAMENTO DEMO)
+       CHECKOUT EM 2 PASSOS (VIACEP AUTOMÁTICO + PIX 5% OFF / LINK SEGURO)
        ===================================================================== -->
   <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
     <div class="checkout-dialog">
       <div class="checkout-header">
         <div>
-          <span class="eyebrow">Finalização do pedido</span>
-          <h2 id="checkout-title">Checkout</h2>
+          <h2 id="checkout-title">Finalizar Pedido</h2>
+          <div class="checkout-stepper" aria-label="Etapas do checkout">
+            <span class="stepper-item active" data-stepper="1">1. Dados e entrega</span>
+            <span class="stepper-sep">→</span>
+            <span class="stepper-item" data-stepper="2">2. Pagamento</span>
+          </div>
         </div>
         <button type="button" class="icon-btn" id="close-checkout-btn" aria-label="Fechar checkout">✕</button>
       </div>
 
       <div class="checkout-body">
         <div class="checkout-form-col">
-          <!-- 1. Dados do Cliente e Entrega -->
           <form id="checkout-form" novalidate>
-            <section class="checkout-card">
-              <h3 class="checkout-step-title">
-                <span class="step-pill">1</span> Dados de contato e entrega
-              </h3>
+            <!-- PASSO 1: DADOS, CEP (VIACEP) E ENTREGA -->
+            <div id="checkout-step-1">
+              <section class="checkout-card">
+                <h3 class="checkout-step-title">
+                  <span class="step-pill">1</span> Seus dados e endereço
+                </h3>
 
-              <div class="form-grid">
-                <div class="form-group col-span-2">
-                  <label for="co-name">Nome completo *</label>
-                  <input type="text" id="co-name" name="name" required placeholder="Ex: Marina Oliveira" autocomplete="name" />
-                </div>
+                <div class="form-grid">
+                  <div class="form-group col-span-2">
+                    <label for="co-name">Nome completo *</label>
+                    <input type="text" id="co-name" name="name" required placeholder="Seu nome completo" autocomplete="name" />
+                  </div>
 
-                <div class="form-group">
-                  <label for="co-email">E-mail *</label>
-                  <input type="email" id="co-email" name="email" required placeholder="marina@exemplo.com" autocomplete="email" />
-                </div>
+                  <div class="form-group">
+                    <label for="co-email">E-mail *</label>
+                    <input type="email" id="co-email" name="email" required placeholder="voce@exemplo.com" autocomplete="email" />
+                  </div>
 
-                <div class="form-group">
-                  <label for="co-phone">Telefone / WhatsApp *</label>
-                  <input type="tel" id="co-phone" name="phone" required placeholder="(11) 99999-9999" maxlength="15" autocomplete="tel" />
-                </div>
+                  <div class="form-group">
+                    <label for="co-phone">WhatsApp *</label>
+                    <input type="tel" id="co-phone" name="phone" required placeholder="(71) 99999-9999" maxlength="15" inputmode="tel" autocomplete="tel" />
+                  </div>
 
-                <div class="form-group">
-                  <label for="co-cep">CEP *</label>
-                  <div class="cep-input-row">
-                    <input type="text" id="co-cep" name="cep" required placeholder="00000-000" maxlength="9" inputmode="numeric" />
-                    <button type="button" class="btn btn-secondary btn-sm" id="calc-shipping-btn">
-                      Calcular frete
-                    </button>
+                  <div class="form-group col-span-2">
+                    <label for="co-cep">CEP * <small class="cep-status-hint" id="co-cep-status"></small></label>
+                    <div class="cep-input-row">
+                      <input type="text" id="co-cep" name="cep" required placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code" />
+                      <button type="button" class="btn btn-secondary btn-sm" id="calc-shipping-btn">
+                        Buscar CEP e frete
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-group col-span-2">
+                    <label for="co-street">Endereço (Rua / Avenida) *</label>
+                    <input type="text" id="co-street" name="street" required placeholder="Preenchido automaticamente pelo CEP" autocomplete="street-address" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="co-number">Número *</label>
+                    <input type="text" id="co-number" name="number" required placeholder="Nº" inputmode="numeric" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="co-complement">Complemento</label>
+                    <input type="text" id="co-complement" name="complement" placeholder="Apto, bloco (opcional)" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="co-neighborhood">Bairro *</label>
+                    <input type="text" id="co-neighborhood" name="neighborhood" required placeholder="Bairro" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="co-city">Cidade *</label>
+                    <input type="text" id="co-city" name="city" required placeholder="Cidade" />
+                  </div>
+
+                  <div class="form-group col-span-2">
+                    <label for="co-state">Estado (UF) *</label>
+                    <select id="co-state" name="state" required>
+                      <option value="">Selecione o estado...</option>
+                      <option value="AC">AC — Acre</option><option value="AL">AL — Alagoas</option>
+                      <option value="AP">AP — Amapá</option><option value="AM">AM — Amazonas</option>
+                      <option value="BA">BA — Bahia</option><option value="CE">CE — Ceará</option>
+                      <option value="DF">DF — Distrito Federal</option><option value="ES">ES — Espírito Santo</option>
+                      <option value="GO">GO — Goiás</option><option value="MA">MA — Maranhão</option>
+                      <option value="MT">MT — Mato Grosso</option><option value="MS">MS — Mato Grosso do Sul</option>
+                      <option value="MG">MG — Minas Gerais</option><option value="PA">PA — Pará</option>
+                      <option value="PB">PB — Paraíba</option><option value="PR">PR — Paraná</option>
+                      <option value="PE">PE — Pernambuco</option><option value="PI">PI — Piauí</option>
+                      <option value="RJ">RJ — Rio de Janeiro</option><option value="RN">RN — Rio Grande do Norte</option>
+                      <option value="RS">RS — Rio Grande do Sul</option><option value="RO">RO — Rondônia</option>
+                      <option value="RR">RR — Roraima</option><option value="SC">SC — Santa Catarina</option>
+                      <option value="SP">SP — São Paulo</option><option value="SE">SE — Sergipe</option>
+                      <option value="TO">TO — Tocantins</option>
+                    </select>
                   </div>
                 </div>
+              </section>
 
-                <div class="form-group">
-                  <label for="co-street">Endereço (Rua / Av.) *</label>
-                  <input type="text" id="co-street" name="street" required placeholder="Av. Paulista" autocomplete="street-address" />
+              <section class="checkout-card">
+                <div class="shipping-card-header">
+                  <h3 class="checkout-step-title" style="margin-bottom:0">
+                    <span class="step-pill">2</span> Opção de entrega
+                  </h3>
                 </div>
 
-                <div class="form-group">
-                  <label for="co-number">Número *</label>
-                  <input type="text" id="co-number" name="number" required placeholder="1000" />
-                </div>
-
-                <div class="form-group">
-                  <label for="co-complement">Complemento</label>
-                  <input type="text" id="co-complement" name="complement" placeholder="Apto 42, Bloco B (opcional)" />
-                </div>
-
-                <div class="form-group">
-                  <label for="co-neighborhood">Bairro *</label>
-                  <input type="text" id="co-neighborhood" name="neighborhood" required placeholder="Bela Vista" />
-                </div>
-
-                <div class="form-group">
-                  <label for="co-city">Cidade *</label>
-                  <input type="text" id="co-city" name="city" required placeholder="São Paulo" />
-                </div>
-
-                <div class="form-group">
-                  <label for="co-state">Estado (UF) *</label>
-                  <select id="co-state" name="state" required>
-                    <option value="">Selecione...</option>
-                    <option value="AC">AC — Acre</option>
-                    <option value="AL">AL — Alagoas</option>
-                    <option value="AP">AP — Amapá</option>
-                    <option value="AM">AM — Amazonas</option>
-                    <option value="BA">BA — Bahia</option>
-                    <option value="CE">CE — Ceará</option>
-                    <option value="DF">DF — Distrito Federal</option>
-                    <option value="ES">ES — Espírito Santo</option>
-                    <option value="GO">GO — Goiás</option>
-                    <option value="MA">MA — Maranhão</option>
-                    <option value="MT">MT — Mato Grosso</option>
-                    <option value="MS">MS — Mato Grosso do Sul</option>
-                    <option value="MG">MG — Minas Gerais</option>
-                    <option value="PA">PA — Pará</option>
-                    <option value="PB">PB — Paraíba</option>
-                    <option value="PR">PR — Paraná</option>
-                    <option value="PE">PE — Pernambuco</option>
-                    <option value="PI">PI — Piauí</option>
-                    <option value="RJ">RJ — Rio de Janeiro</option>
-                    <option value="RN">RN — Rio Grande do Norte</option>
-                    <option value="RS">RS — Rio Grande do Sul</option>
-                    <option value="RO">RO — Rondônia</option>
-                    <option value="RR">RR — Roraima</option>
-                    <option value="SC">SC — Santa Catarina</option>
-                    <option value="SP">SP — São Paulo</option>
-                    <option value="SE">SE — Sergipe</option>
-                    <option value="TO">TO — Tocantins</option>
-                  </select>
-                </div>
-              </div>
-              <p class="form-error-banner" id="checkout-form-error" hidden></p>
-            </section>
-
-            <!-- 2. Simulação de Frete (SuperFrete Ready) -->
-            <section class="checkout-card">
-              <div class="shipping-card-header">
-                <h3 class="checkout-step-title">
-                  <span class="step-pill">2</span> Simulação de Frete
-                </h3>
-                <span class="demo-chip">Simulação • SuperFrete Ready</span>
-              </div>
-
-              <p class="shipping-helper" id="shipping-helper-text">
-                Informe seu CEP acima e clique em <strong>Calcular frete</strong> para visualizar as opções simuladas (PAC e SEDEX) considerando o peso e as dimensões da embalagem.
-              </p>
-
-              <div class="shipping-results" id="shipping-results" hidden>
-                <!-- Opções PAC e SEDEX renderizadas via JS -->
-              </div>
-            </section>
-
-            <!-- 3. Opções de Finalização -->
-            <section class="checkout-card">
-              <h3 class="checkout-step-title">
-                <span class="step-pill">3</span> Como deseja finalizar?
-              </h3>
-
-              <div class="finish-tabs" role="tablist" aria-label="Opções de finalização do pedido">
-                <button type="button" class="finish-tab active" data-finish-tab="whatsapp" role="tab" aria-selected="true">
-                  Opção A • Finalizar pelo WhatsApp
-                </button>
-                <button type="button" class="finish-tab" data-finish-tab="payment" role="tab" aria-selected="false">
-                  Opção B • Simular Pagamento no Site
-                </button>
-              </div>
-
-              <!-- Painel A: WhatsApp -->
-              <div class="finish-panel" id="panel-whatsapp">
-                <p class="panel-desc">
-                  Montamos automaticamente uma mensagem organizada com todos os seus filamentos, cores, pesos, frete simulado e endereço de entrega.
+                <p class="shipping-helper" id="shipping-helper-text" style="margin-top:10px">
+                  Informe seu CEP acima para ver prazos e valores de entrega.
                 </p>
 
-                <div class="wa-preview-box">
-                  <div class="wa-preview-header">
-                    <span>Pré-visualização da mensagem</span>
-                    <button type="button" class="btn btn-ghost btn-xs" id="copy-wa-msg-btn">Copiar texto</button>
-                  </div>
-                  <pre class="wa-preview-text" id="wa-message-preview"></pre>
+                <div class="shipping-results" id="shipping-results" hidden style="margin-top:12px"></div>
+              </section>
+
+              <p class="form-error-banner" id="checkout-form-error" hidden></p>
+
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="checkout-next-step-btn">
+                Continuar para pagamento →
+              </button>
+            </div>
+
+            <!-- PASSO 2: PAGAMENTO SEGURO (SEM FORMULÁRIO DE CARTÃO FICTÍCIO) -->
+            <div id="checkout-step-2" hidden>
+              <section class="checkout-card">
+                <div class="step2-header">
+                  <h3 class="checkout-step-title" style="margin-bottom:0">
+                    <span class="step-pill">3</span> Escolha a forma de pagamento
+                  </h3>
+                  <button type="button" class="btn btn-ghost btn-xs" id="checkout-back-step-btn">← Editar endereço</button>
                 </div>
 
-                <div class="demo-notice">
-                  <strong>Número configurável (fictício):</strong> <span id="wa-number-display">(00) 99999-0000</span>. Edite em <code>js/config.js</code> antes de publicar.
-                </div>
+                <div class="step2-address-recap" id="step2-address-recap"></div>
 
-                <button type="button" class="btn btn-whatsapp btn-lg btn-block" id="finish-whatsapp-btn">
-                  Enviar Pedido pelo WhatsApp
-                </button>
-              </div>
-
-              <!-- Painel B: Simulação de Pagamento -->
-              <div class="finish-panel" id="panel-payment" hidden>
-                <div class="demo-notice warning">
-                  <strong>Ambiente demonstrativo:</strong> nenhum pagamento real será processado. Não informe dados verdadeiros de cartão ou realize transferências PIX.
-                </div>
-
-                <div class="payment-method-tabs">
-                  <button type="button" class="pay-method-btn active" data-pay-method="pix">
-                    <strong>PIX</strong>
-                    <span>Aprovação simulada imediata</span>
+                <div class="payment-method-tabs" role="radiogroup" aria-label="Forma de pagamento">
+                  <button type="button" class="pay-method-btn active" data-pay-method="pix" role="radio" aria-checked="true">
+                    <div class="pay-method-top">
+                      <strong>Pix</strong>
+                      <span class="savings-pill">5% OFF</span>
+                    </div>
+                    <span id="pay-pix-preview-price">Desconto aplicado nos produtos</span>
                   </button>
-                  <button type="button" class="pay-method-btn" data-pay-method="card">
-                    <strong>Cartão de Crédito</strong>
-                    <span>Simulação em até 6x sem juros</span>
+
+                  <button type="button" class="pay-method-btn" data-pay-method="card-link" role="radio" aria-checked="false">
+                    <div class="pay-method-top">
+                      <strong>Cartão / WhatsApp</strong>
+                      <span class="mini-pill">até 6x</span>
+                    </div>
+                    <span>Link seguro Mercado Pago</span>
                   </button>
                 </div>
 
-                <!-- PIX Demo -->
+                <!-- Subpainel Pix -->
                 <div class="pay-subpanel" id="subpanel-pix">
-                  <div class="pix-demo-grid">
-                    <div class="pix-qr-box" aria-hidden="true">
-                      <svg viewBox="0 0 120 120" width="110" height="110" fill="none">
-                        <rect width="120" height="120" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
-                        <rect x="12" y="12" width="28" height="28" rx="4" stroke="#111827" stroke-width="5"/>
-                        <rect x="21" y="21" width="10" height="10" fill="#111827"/>
-                        <rect x="80" y="12" width="28" height="28" rx="4" stroke="#111827" stroke-width="5"/>
-                        <rect x="89" y="21" width="10" height="10" fill="#111827"/>
-                        <rect x="12" y="80" width="28" height="28" rx="4" stroke="#111827" stroke-width="5"/>
-                        <rect x="21" y="89" width="10" height="10" fill="#111827"/>
-                        <rect x="52" y="16" width="8" height="8" fill="#111827"/>
-                        <rect x="64" y="28" width="8" height="8" fill="#111827"/>
-                        <rect x="50" y="48" width="20" height="20" rx="4" fill="#2563EB"/>
-                        <rect x="16" y="54" width="12" height="8" fill="#111827"/>
-                        <rect x="34" y="54" width="8" height="14" fill="#111827"/>
-                        <rect x="82" y="52" width="14" height="8" fill="#111827"/>
-                        <rect x="100" y="62" width="8" height="16" fill="#111827"/>
-                        <rect x="54" y="80" width="10" height="10" fill="#111827"/>
-                        <rect x="72" y="82" width="14" height="8" fill="#111827"/>
-                        <rect x="52" y="98" width="18" height="8" fill="#111827"/>
-                        <rect x="86" y="96" width="20" height="10" fill="#111827"/>
-                      </svg>
-                      <small>QR Code Ilustrativo</small>
-                    </div>
-                    <div class="pix-info">
-                      <strong>PIX Copia e Cola (Fictício)</strong>
-                      <p>Clique abaixo para simular a confirmação instantânea de pagamento via PIX.</p>
-                      <div class="pix-code-box">
-                        <code id="pix-demo-code">00020126580014BR.GOV.BCB.PIX-DEMO-CROMAFILA-NAO-PAGAR</code>
-                        <button type="button" class="btn btn-ghost btn-xs" id="copy-pix-btn">Copiar</button>
-                      </div>
-                    </div>
+                  <div class="pix-checkout-info">
+                    <strong>Pagamento via Pix com 5% de desconto</strong>
+                    <p>
+                      Ao clicar abaixo, geramos o código do seu pedido e levamos você para a página Pix com a chave pronta para copiar, o valor já com desconto e as instruções.
+                    </p>
+                    <small>A liberação ocorre após a conferência do pagamento.</small>
                   </div>
+                  <button type="button" class="btn btn-primary btn-lg btn-block" id="checkout-go-pix-btn">
+                    Gerar pedido e pagar via Pix
+                  </button>
                 </div>
 
-                <!-- Cartão de Crédito Demo -->
-                <div class="pay-subpanel" id="subpanel-card" hidden>
-                  <div class="mock-card-visual">
-                    <div class="mock-card-top">
-                      <span>CARTÃO DEMONSTRATIVO</span>
-                      <span class="mock-chip"></span>
-                    </div>
-                    <div class="mock-card-number" id="mock-card-num-preview">0000 0000 0000 0000</div>
-                    <div class="mock-card-bottom">
-                      <div>
-                        <small>TITULAR</small>
-                        <div id="mock-card-name-preview">NOME FICTÍCIO</div>
-                      </div>
-                      <div>
-                        <small>VALIDADE</small>
-                        <div id="mock-card-exp-preview">12/30</div>
-                      </div>
-                    </div>
+                <!-- Subpainel Cartão via Link Seguro no WhatsApp (ZERO campos de cartão no site) -->
+                <div class="pay-subpanel" id="subpanel-card-link" hidden>
+                  <div class="pix-checkout-info">
+                    <strong>Cartão de crédito em até 6x via link seguro</strong>
+                    <p>
+                      Para sua segurança, não coletamos dados de cartão diretamente neste site. Enviamos seu pedido organizado para o nosso WhatsApp e retornamos com o link de pagamento oficial do <strong>Mercado Pago</strong>.
+                    </p>
+                    <small>Você também pode usar este canal para combinar retirada local ou tirar dúvidas.</small>
                   </div>
-
-                  <div class="form-grid">
-                    <div class="form-group col-span-2">
-                      <label for="mock-card-number">Número fictício do cartão</label>
-                      <input type="text" id="mock-card-number" placeholder="0000 0000 0000 0000 (use dados fictícios)" maxlength="19" />
-                    </div>
-                    <div class="form-group col-span-2">
-                      <label for="mock-card-holder">Nome impresso (fictício)</label>
-                      <input type="text" id="mock-card-holder" placeholder="MARINA OLIVEIRA" />
-                    </div>
-                    <div class="form-group">
-                      <label for="mock-card-exp">Validade</label>
-                      <input type="text" id="mock-card-exp" placeholder="12/30" maxlength="5" />
-                    </div>
-                    <div class="form-group">
-                      <label for="mock-card-cvv">CVV</label>
-                      <input type="text" id="mock-card-cvv" placeholder="000" maxlength="4" />
-                    </div>
-                    <div class="form-group col-span-2">
-                      <label for="mock-card-installments">Parcelamento simulado</label>
-                      <select id="mock-card-installments">
-                        <!-- Preenchido via JS conforme total -->
-                      </select>
-                    </div>
-                  </div>
+                  <button type="button" class="btn btn-whatsapp btn-lg btn-block" id="finish-whatsapp-btn">
+                    Solicitar link de cartão no WhatsApp
+                  </button>
                 </div>
-
-                <button type="button" class="btn btn-primary btn-lg btn-block" id="confirm-demo-payment-btn">
-                  Confirmar Pedido (Simulação)
-                </button>
-              </div>
-            </section>
+              </section>
+            </div>
           </form>
         </div>
 
-        <!-- Coluna Direita: Resumo Fixo do Checkout -->
-        <aside class="checkout-summary-col" aria-label="Resumo do pedido no checkout">
+        <!-- Resumo lateral do Checkout -->
+        <aside class="checkout-summary-col" aria-label="Resumo da compra">
           <div class="checkout-summary-card">
-            <h3>Resumo da Compra</h3>
-            <div class="checkout-items-list" id="checkout-items-list">
-              <!-- Renderizado via JS -->
-            </div>
+            <h3>Resumo do pedido</h3>
+            <div class="checkout-items-list" id="checkout-items-list"></div>
 
             <div class="summary-totals">
               <div class="summary-row">
-                <span>Peso total</span>
+                <span>Peso</span>
                 <strong id="co-summary-weight">0 g</strong>
               </div>
               <div class="summary-row">
@@ -785,8 +920,12 @@
                 <strong id="co-summary-subtotal">R$ 0,00</strong>
               </div>
               <div class="summary-row discount-row" id="co-summary-discount-row" hidden>
-                <span>Descontos aplicados</span>
+                <span>Desconto paleta/kit</span>
                 <strong id="co-summary-discount">- R$ 0,00</strong>
+              </div>
+              <div class="summary-row discount-row" id="co-summary-pix-row" hidden>
+                <span>Desconto Pix (5%)</span>
+                <strong id="co-summary-pix-discount">- R$ 0,00</strong>
               </div>
               <div class="summary-row">
                 <span>Frete <small id="co-summary-shipping-method"></small></span>
@@ -804,32 +943,8 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL DE CONFIRMAÇÃO DE PEDIDO FICTÍCIO
-       ===================================================================== -->
-  <div class="modal-backdrop" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
-    <div class="confirmation-dialog">
-      <div class="confirm-icon" aria-hidden="true">✓</div>
-      <span class="demo-chip large">Pedido Fictício • Demonstração</span>
-      <h2 id="confirm-title">Pedido demonstrativo concluído!</h2>
-      <p class="confirm-subtitle">
-        Esta confirmação simula o fluxo completo de compra. Nenhuma cobrança real foi efetuada e nenhum pedido foi enviado a transportadoras.
-      </p>
-
-      <div class="confirm-receipt" id="confirm-receipt-content">
-        <!-- Renderizado via JS -->
-      </div>
-
-      <button type="button" class="btn btn-primary btn-lg btn-block" id="close-confirmation-btn">
-        Voltar para a loja
-      </button>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Scripts Modulares (Ordem determinística — funciona direto via file:// e no GitHub Pages) -->
   <script src="js/config.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/cart.js" defer></script>

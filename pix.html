@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento via Pix — CromaFila 3D</title>
+  <meta name="description" content="Conclua o pagamento do seu pedido via Pix na CromaFila 3D." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="pix-page-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Voltar para a CromaFila 3D">
+        <img src="assets/icons/logo-mark.svg" alt="Logotipo CromaFila 3D" class="brand-mark" id="pix-header-logo" />
+        <span class="brand-wordmark">
+          <span data-brand-name>CromaFila</span><span class="brand-accent" data-brand-accent>3D</span>
+        </span>
+      </a>
+
+      <a href="index.html" class="btn btn-secondary btn-sm">
+        ← Voltar para a loja
+      </a>
+    </div>
+  </header>
+
+  <main class="pix-page-main">
+    <div class="container">
+      <div id="pix-order-view" class="pix-layout" hidden>
+        <section class="pix-main-card" aria-labelledby="pix-page-title">
+          <div class="pix-status-row">
+            <span class="pix-status-badge">
+              <span class="pix-status-dot" aria-hidden="true"></span>
+              Aguardando pagamento via Pix
+            </span>
+            <span class="pix-order-date" id="pix-order-date"></span>
+          </div>
+
+          <h1 class="pix-page-title" id="pix-page-title">Finalize seu pagamento via Pix</h1>
+
+          <!-- Código do pedido -->
+          <div class="pix-order-id-box" id="pix-order-id-box" hidden>
+            <span class="pix-meta-label">Código do pedido</span>
+            <div class="pix-order-id-row">
+              <strong class="pix-order-code" id="pix-order-code"></strong>
+              <button type="button" class="btn btn-ghost btn-xs" id="copy-order-code-btn">Copiar código</button>
+            </div>
+          </div>
+
+          <!-- Valor total a pagar -->
+          <div class="pix-amount-card" id="pix-amount-card" hidden>
+            <span class="pix-amount-label">Valor total a pagar via Pix</span>
+            <strong class="pix-amount-value" id="pix-total-value">R$ 0,00</strong>
+            <div class="pix-amount-breakdown" id="pix-amount-breakdown"></div>
+          </div>
+
+          <!-- Chave Pix -->
+          <div class="pix-key-panel" id="pix-key-panel">
+            <div class="pix-key-header">
+              <div>
+                <span class="pix-meta-label" id="pix-key-type-label">Chave Pix (CPF)</span>
+                <strong class="pix-recipient-name" id="pix-recipient-name"></strong>
+              </div>
+              <span class="pix-tag">Pix</span>
+            </div>
+
+            <div class="pix-key-copy-row">
+              <code class="pix-key-text" id="pix-key-text"></code>
+              <button type="button" class="btn btn-primary" id="pix-copy-key-btn">
+                Copiar chave Pix
+              </button>
+            </div>
+          </div>
+
+          <div class="pix-unavailable-box" id="pix-key-unavailable" hidden>
+            <strong>Chave Pix indisponível no momento</strong>
+            <p>
+              Para concluir seu pagamento via Pix, solicite a chave diretamente pelo nosso WhatsApp informando o código do seu pedido.
+            </p>
+          </div>
+
+          <!-- Instruções simples -->
+          <div class="pix-instructions">
+            <h2>Como concluir o pagamento</h2>
+            <ol class="pix-steps-list">
+              <li>
+                <span class="pix-step-num">1</span>
+                <div>
+                  <strong>Copie a chave Pix</strong>
+                  <p>Toque no botão acima para copiar a chave sem risco de erro.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pix-step-num">2</span>
+                <div>
+                  <strong>Faça a transferência no app do seu banco</strong>
+                  <p id="pix-step-2-text">Abra a área Pix do seu banco, cole a chave, confira o nome do recebedor e informe o valor total do pedido.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pix-step-num">3</span>
+                <div>
+                  <strong>Envie o comprovante pelo WhatsApp</strong>
+                  <p>Envie o comprovante com o código do pedido para conferirmos o recebimento e iniciarmos a separação da sua paleta.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="pix-honest-notice" role="note">
+            <strong>Confirmação manual do pagamento:</strong> este site não faz confirmação automática de pagamentos. Seu pedido permanece como <em>aguardando pagamento</em> até a conferência do valor recebido.
+          </div>
+
+          <div class="pix-actions">
+            <button type="button" class="btn btn-whatsapp btn-lg btn-block" id="pix-send-receipt-btn">
+              Enviar comprovante pelo WhatsApp
+            </button>
+            <a href="index.html" class="btn btn-secondary btn-block">
+              Voltar para a loja
+            </a>
+          </div>
+        </section>
+
+        <!-- Resumo lateral -->
+        <aside class="pix-summary-card" id="pix-summary-aside" aria-label="Resumo do pedido" hidden>
+          <h2>Resumo do pedido</h2>
+          <div class="pix-summary-items" id="pix-summary-items"></div>
+
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Peso total</span>
+              <strong id="pix-summary-weight">0 g</strong>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="pix-summary-subtotal">R$ 0,00</strong>
+            </div>
+            <div class="summary-row discount-row" id="pix-summary-discount-row" hidden>
+              <span>Desconto Pix (5%)</span>
+              <strong id="pix-summary-discount">- R$ 0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Entrega <small id="pix-summary-shipping-method"></small></span>
+              <strong id="pix-summary-shipping">R$ 0,00</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row">
+              <span>Total via Pix</span>
+              <strong id="pix-summary-total">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="pix-customer-box" id="pix-customer-box"></div>
+        </aside>
+      </div>
+
+      <section class="pix-empty-card" id="pix-empty-state" hidden>
+        <h1>Nenhum pedido pendente encontrado</h1>
+        <p>
+          Para realizar um pagamento via Pix, escolha seus filamentos na loja e conclua o checkout selecionando a opção Pix.
+        </p>
+        <a href="index.html" class="btn btn-primary btn-lg">
+          Ir para a loja
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom-row" style="padding-top:0;border-top:none;">
+        <span>&copy; <span id="pix-footer-year">2026</span> <span data-brand-full>CromaFila 3D</span></span>
+        <span id="pix-footer-contact"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/pix.js" defer></script>
+</body>
+</html>
